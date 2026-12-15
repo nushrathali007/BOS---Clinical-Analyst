@@ -1,0 +1,142 @@
+[
+  {
+    "key": "manual",
+    "label": "Manual",
+    "columns": [
+      {
+        "heading": "Foundation",
+        "items": [
+          { "code": "01", "title": "Introduction & Role Scope", "chapterId": "overview" },
+          { "code": "02", "title": "Client & Sniffles & Itch", "chapterId": "client-practice" },
+          { "code": "03", "title": "Management & Autonomy", "chapterId": "management-escalation" }
+        ]
+      },
+      {
+        "heading": "Operations",
+        "items": [
+          { "code": "04", "title": "Communication & Templates", "chapterId": "communication-templates" },
+          { "code": "05", "title": "Shift Schedule & Leave", "chapterId": "logistics-schedule" },
+          { "code": "06", "title": "Systems, VPN & Security", "chapterId": "systems-security" }
+        ]
+      },
+      {
+        "heading": "Onboarding",
+        "items": [
+          { "code": "07", "title": "First Two Weeks Plan", "chapterId": "onboarding-first-two-weeks" },
+          { "code": "RL", "title": "Reference Library Matrix", "chapterId": "onboarding-first-two-weeks" },
+          { "code": "QA", "title": "Task Prioritization Triage", "chapterId": "management-escalation" }
+        ]
+      }
+    ],
+    "ad": {
+      "variant": "ocean",
+      "kicker": "OCEANS DIVE MANUAL V5",
+      "metric": "BOS Track",
+      "label": "Lead Specialist Playbook",
+      "title": "Tailored for Dr. Sameer Gupta, MD (Internal Medicine QME, SIBTF & Supplementals). AOS excluded.",
+      "chapterId": "overview"
+    }
+  },
+  {
+    "key": "workflows",
+    "label": "Workflows",
+    "columns": [
+      {
+        "heading": "SIBTF Procedures",
+        "items": [
+          { "code": "08", "title": "SOP 01 — SIBTF Report Workflow", "chapterId": "sibtf-sop" },
+          { "code": "EA", "title": "EAMS & Cover Letter Checks", "chapterId": "sibtf-sop" },
+          { "code": "WR", "title": "Post-Exam Work Restrictions", "chapterId": "sibtf-sop" }
+        ]
+      },
+      {
+        "heading": "Clinical Documentation",
+        "items": [
+          { "code": "09", "title": "Medical Record Highlighting Lab", "chapterId": "highlighting-lab" },
+          { "code": "RX", "title": "In-Report Prescription Format", "chapterId": "execution-database" },
+          { "code": "PB", "title": "PubMed & AMA Guides Standards", "chapterId": "systems-security" }
+        ]
+      },
+      {
+        "heading": "Tracking & Scheduling",
+        "items": [
+          { "code": "10", "title": "10-Step Calendar & Exam SOP", "chapterId": "execution-database" },
+          { "code": "DB", "title": "Evaluation Database Tracker", "chapterId": "execution-database" },
+          { "code": "DR", "title": "Pending QME & Supp. Roadmap", "chapterId": "execution-database" }
+        ]
+      }
+    ],
+    "ad": {
+      "variant": "warning",
+      "kicker": "LEGISLATIVE ALERT",
+      "metric": "July 2026",
+      "label": "SIBTF Qualification Update",
+      "title": "New SIBTF cases paused as of Dec 2026. Review eligibility rules before resuming in 2027.",
+      "chapterId": "sibtf-sop"
+    }
+  },
+  {
+    "key": "systems",
+    "label": "Systems",
+    "twoCol": true,
+    "columns": [
+      {
+        "heading": "Stakeholder Portals",
+        "items": [
+          { "code": "AH", "title": "Arrowhead ShareFile", "externalUrl": "https://arrowheadeval.sharefile.com/" },
+          { "code": "PM", "title": "PPMC Files Portal", "externalUrl": "https://files.ppmcltd.com/" },
+          { "code": "OM", "title": "OrganizeMed Dashboard (Paused)", "externalUrl": "https://doctor.organizemed.com/app/dashboard" },
+          { "code": "CA", "title": "CA DWC EAMS Case Search", "externalUrl": "https://eams.dwc.ca.gov/WebEnhancement/RequesterInformationCaptureScreen.jsp" }
+        ]
+      },
+      {
+        "heading": "Oceans & Security",
+        "items": [
+          { "code": "VP", "title": "Check Point SASE VPN & Quo", "chapterId": "systems-security" },
+          { "code": "AI", "title": "Zero-PHI & AI Guardrails", "chapterId": "systems-security" },
+          { "code": "PM", "title": "PubMed Literature Search", "externalUrl": "https://pubmed.ncbi.nlm.nih.gov/" },
+          { "code": "SI", "title": "Sniffles & Itch Practice", "externalUrl": "https://snifflesanditch.com/" }
+        ]
+      }
+    ],
+    "ad": {
+      "variant": "ocean",
+      "kicker": "ACCESS PROVISIONING",
+      "metric": "Quo + VPN",
+      "label": "Provided by Oceans",
+      "title": "Obtain both Quo and Check Point SASE VPN directly from Oceans IT — not from Dr. Gupta.",
+      "chapterId": "systems-security"
+    }
+  },
+  {
+    "key": "templates",
+    "label": "Templates",
+    "twoCol": true,
+    "columns": [
+      {
+        "heading": "Daily Shift & Reports",
+        "items": [
+          { "code": "CI", "title": "Quo Clock-In Templates", "chapterId": "communication-templates" },
+          { "code": "CO", "title": "Quo Clock-Out Template", "chapterId": "communication-templates" },
+          { "code": "EM", "title": "Point-Wise Submission Email", "chapterId": "communication-templates" }
+        ]
+      },
+      {
+        "heading": "Stakeholders & HR",
+        "items": [
+          { "code": "MR", "title": "Pending History & ROR Follow-Up", "chapterId": "communication-templates" },
+          { "code": "MS", "title": "Misaddressed Supplemental Check", "chapterId": "communication-templates" },
+          { "code": "LV", "title": "5-Step Leave Request Flow", "chapterId": "logistics-schedule" }
+        ]
+      }
+    ],
+    "ad": {
+      "variant": "ocean",
+      "kicker": "DAILY CADENCE",
+      "metric": "1–2 Months",
+      "label": "Proactive Completion Buffer",
+      "title": "Draft reports well ahead of deadline so Dr. Gupta can audit and submit at his preferred pace.",
+      "chapterId": "management-escalation"
+    }
+  }
+]

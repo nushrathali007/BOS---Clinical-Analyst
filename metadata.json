@@ -1,0 +1,6 @@
+{
+  "name": "Oceans BOS Diver Manual — Dr. Sameer Gupta, MD",
+  "description": "Interactive medico-legal operations and onboarding manual for Oceans Business Operations Specialists supporting Dr. Sameer Gupta, MD (Sniffles & Itch).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

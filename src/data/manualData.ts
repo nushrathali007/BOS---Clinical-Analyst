@@ -298,7 +298,7 @@ export const EXTERNAL_PORTALS = [
   {
     name: 'PPMC Files Portal',
     stakeholder: 'Premier Physicians Management Company',
-    url: 'https://files.ppmcltd.com/',
+    url: 'https://files.ppmcltd.com/HTCOMNET/Default.aspx?action=download&file=Dr.%20S%20Gupta%2FBilled%20Reports/Flores%2C%20Fernando%20QME%2010.17.26%20SG.pdf',
     website: 'https://ppmcltd.com/',
     scope: 'QME, Supplemental & occasional SIBTF documentation',
     status: 'Active' as const,

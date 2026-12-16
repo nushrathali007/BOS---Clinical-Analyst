@@ -105,102 +105,23 @@ export function SopTimelineWorkspace({
   const activeQa = activeNode.qaItems ?? [];
   const activeDone = activeQa.filter((item) => completedIds[item.id]).length;
   const allActiveDone = activeQa.length > 0 && activeDone === activeQa.length;
-  const progressPercent = nodes.length > 1 ? ((activeIndex + 1) / nodes.length) * 100 : 100;
+  const lineProgress = nodes.length > 1 ? (activeIndex / (nodes.length - 1)) * 100 : 100;
 
   return (
     <div className="space-y-5">
-      {/* Full-Width Horizontal Oceans Stepper Bar + V1 Animated Workflow Connector */}
-      <div className="no-print overflow-hidden rounded-xl border border-slate-200 bg-[#F4F8FB]">
-        {/* V1: Animated Workflow Progress Path */}
-        <div className="relative h-1 w-full bg-slate-200/70">
-          <motion.div
-            className="h-full bg-[#03456D]"
-            initial={false}
-            animate={{ width: `${progressPercent}%` }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3 p-2">
-          <nav aria-label="SOP stages" className="flex flex-wrap items-center gap-1.5">
-            {nodes.map((node, idx) => {
-              const isActive = node.id === activeNode.id;
-              const qa = node.qaItems ?? [];
-              const done = qa.filter((item) => completedIds[item.id]).length;
-              const allDone = qa.length > 0 && done === qa.length;
-
-              return (
-                <React.Fragment key={node.id}>
-                  <button
-                    type="button"
-                    onClick={() => setActiveId(node.id)}
-                    className={`relative inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-                      isActive
-                        ? 'text-[#03456D]'
-                        : 'text-slate-600 hover:bg-white/60 hover:text-slate-900'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="sop-active-pill"
-                        className="absolute inset-0 rounded-lg bg-white shadow-xs ring-1 ring-slate-200"
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      />
-                    )}
-                    <span className="relative z-10 flex items-center gap-2">
-                      <span
-                        className={`font-mono text-[11px] tabular-nums ${
-                          isActive ? 'text-[#03456D]' : 'text-slate-400'
-                        }`}
-                      >
-                        {node.eyebrow}
-                      </span>
-                      <span>{node.title}</span>
-                      {qa.length > 0 && (
-                        <span
-                          className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
-                            allDone
-                              ? 'bg-emerald-50 text-[#035D44]'
-                              : isActive
-                                ? 'bg-[#F4F8FB] text-[#03456D]'
-                                : 'bg-slate-200/70 text-slate-600'
-                          }`}
-                        >
-                          {done}/{qa.length}
-                        </span>
-                      )}
-                    </span>
-                  </button>
-                  {idx < nodes.length - 1 && (
-                    <svg
-                      width="14"
-                      height="10"
-                      viewBox="0 0 14 10"
-                      className="hidden sm:block shrink-0 text-slate-300"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M1 5 H11 M8.5 2 L12 5 L8.5 8"
-                        fill="none"
-                        stroke={idx < activeIndex ? '#03456D' : 'currentColor'}
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  )}
-                </React.Fragment>
-              );
-            })}
-          </nav>
-
+      {/* S2: Connected Numbered Stepper (Zero Wrap, Ultra-Airy) */}
+      <div className="no-print rounded-xl border border-slate-200 bg-[#F4F8FB] px-4 py-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#03456D] tabular-nums">
+            Stage {activeIndex + 1} of {nodes.length} · {activeNode.title}
+          </span>
           <div className="flex items-center gap-2">
             {headerRight}
             {activeQa.length > 0 && onToggleCheck && (
               <button
                 type="button"
                 onClick={() => setQaOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 font-mono text-xs font-semibold tabular-nums transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors ${
                   allActiveDone
                     ? 'border-[#035D44] bg-emerald-50 text-[#035D44]'
                     : qaOpen
@@ -221,6 +142,75 @@ export function SopTimelineWorkspace({
             )}
           </div>
         </div>
+
+        <nav
+          aria-label="SOP stages"
+          className="relative grid gap-3"
+          style={{ gridTemplateColumns: `repeat(${nodes.length}, minmax(0, 1fr))` }}
+        >
+          {/* Connecting Line */}
+          {nodes.length > 1 && (
+            <div
+              className="pointer-events-none absolute top-[15px] h-0.5 bg-slate-200"
+              style={{
+                left: `${100 / (nodes.length * 2)}%`,
+                right: `${100 / (nodes.length * 2)}%`,
+              }}
+            >
+              <motion.div
+                className="h-full bg-[#03456D]"
+                initial={false}
+                animate={{ width: `${lineProgress}%` }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
+              />
+            </div>
+          )}
+
+          {nodes.map((node, idx) => {
+            const isActive = node.id === activeNode.id;
+            const isPast = idx < activeIndex;
+            const qa = node.qaItems ?? [];
+            const done = qa.filter((item) => completedIds[item.id]).length;
+            const allDone = qa.length > 0 && done === qa.length;
+
+            return (
+              <button
+                key={node.id}
+                type="button"
+                onClick={() => setActiveId(node.id)}
+                className="group relative z-10 flex flex-col items-center text-center focus:outline-none"
+              >
+                <span
+                  className={`flex h-8 w-8 items-center justify-center rounded-full border-2 font-mono text-xs font-bold tabular-nums transition-all ${
+                    isActive
+                      ? 'border-[#03456D] bg-[#03456D] text-white ring-4 ring-[#03456D]/15'
+                      : isPast || allDone
+                        ? 'border-[#035D44] bg-[#035D44] text-white'
+                        : 'border-slate-300 bg-white text-slate-500 group-hover:border-[#03456D] group-hover:text-[#03456D]'
+                  }`}
+                >
+                  {isPast || allDone ? '✓' : idx + 1}
+                </span>
+                <span
+                  className={`mt-2 text-xs font-semibold leading-snug transition-colors ${
+                    isActive ? 'text-[#03456D]' : 'text-slate-600 group-hover:text-slate-900'
+                  }`}
+                >
+                  {node.title}
+                </span>
+                {qa.length > 0 && (
+                  <span
+                    className={`mt-0.5 font-mono text-[10px] tabular-nums ${
+                      allDone ? 'text-[#035D44]' : 'text-slate-400'
+                    }`}
+                  >
+                    {done}/{qa.length} QA
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
       </div>
 
       {/* V4: Smooth Animated Collapsible Full-Width Stage QA Drawer */}

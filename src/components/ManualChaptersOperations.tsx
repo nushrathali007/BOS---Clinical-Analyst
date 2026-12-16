@@ -284,6 +284,58 @@ export function ChapterLogisticsSchedule() {
         </p>
       </section>
 
+      {/* 12-Step Beginning-of-Shift Daily Sequence */}
+      <section className="space-y-4">
+        <h3 className="text-xl font-semibold tracking-tight text-slate-950">
+          12-Step Daily Shift Sequence
+        </h3>
+        <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 text-sm text-slate-700">
+            {[
+              'Clock in through Quo (general categories or 1–2 specific cases).',
+              'Check Arrowhead, PPMC, and OrganizeMed portals for new requests.',
+              'Download incoming packets into sequential local applicant folders.',
+              'Cross-reference upcoming evaluations against Google Calendar.',
+              'Review pending due dates in the Case Tracker and backup Sheets.',
+              'Flag any missing histories, RORs, or transcripts immediately.',
+              'Triage the shift plan — tackle urgent or high-complexity cases first.',
+              'Draft prelims, supplementals, or deposition briefs independently.',
+              'Update assignment statuses in the Case Tracker as work progresses.',
+              'Email completed reports to Dr. Gupta with concise point-wise summaries.',
+              'Flip completed items & local folders to Green (Yellow if awaiting exam).',
+              'Send end-of-shift clock-out summary via Quo listing every case worked.',
+            ].map((step, i) => (
+              <li key={step} className="flex items-start gap-2.5">
+                <span className="font-mono text-xs font-semibold text-[#03456D] mt-0.5 tabular-nums">
+                  {String(i + 1).padStart(2, '0')}.
+                </span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Cancellations & Rescheduling SOP */}
+      <section className="rounded-xl border border-slate-200 bg-[#F4F8FB] p-6">
+        <h3 className="text-base font-semibold text-slate-950">
+          Appointment Cancellations &amp; Rescheduling Protocol
+        </h3>
+        <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 text-sm text-slate-700">
+          <ul className="space-y-1.5">
+            <li>• Stakeholders send cancellation or rescheduling notices via email.</li>
+            <li>• Verify whether the stakeholder updated Dr. Gupta’s Google Calendar; update manually if not.</li>
+            <li>• Retain any completed preliminary report as-is until the rescheduled evaluation takes place.</li>
+          </ul>
+          <div className="rounded-lg border border-slate-200 bg-white p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#03456D]">Zero Billing Responsibility</p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              Cancellation charges, no-show fees, and billing calculations are handled automatically by Arrowhead, PPMC, and OrganizeMed directly with Dr. Gupta. The Diver never handles billing.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* 5-Step Leave Application Workflow */}
       <section className="space-y-4">
         <h3 className="text-xl font-semibold tracking-tight text-slate-950">
@@ -461,14 +513,17 @@ export function ChapterSystemsSecurity() {
         <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-6">
           <div className="flex items-center gap-2">
             <ShieldAlert className="h-5 w-5 text-amber-800" />
-            <h3 className="text-base font-semibold text-amber-950">AI Platforms (ChatGPT &amp; Gemini) — Zero-PHI Rule</h3>
+            <h3 className="text-base font-semibold text-amber-950">Strict Zero-PHI &amp; External Tool Guardrail</h3>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-amber-900">
-            ChatGPT and Gemini may be used sparingly for general medical concepts, grammar polishing, dashboards, and fictional training examples—never as a substitute for clinical judgment.
+            Medical-legal opinions and clinical documentation rely strictly on verified primary sources (AMA Guides local PDF, PubMed, raw records, and physician feedback). Never upload or paste applicant-identifiable information into any unauthorized online service, converter, or public web tool.
           </p>
-          <p className="mt-3 text-xs font-semibold text-amber-950">Strictly prohibited from entering into public AI tools:</p>
+          <p className="mt-3 text-xs font-semibold text-amber-950">Strictly prohibited from leaving the Oceans laptop / authorized channels:</p>
           <p className="mt-1 text-xs leading-relaxed text-amber-900">
             Applicant names · Dates of birth · Addresses &amp; phone numbers · Medical record numbers · WCAB / ADJ claim numbers · Identifiable employers · Unredacted records · Original cover letters · Identifiable EAMS/EHR screenshots.
+          </p>
+          <p className="mt-3 pt-2.5 border-t border-amber-200 text-xs text-amber-900">
+            <strong>Legacy Apps Script Note:</strong> Older Google Sheets columns (Event ID, Folder Link) supported a previous Workspace/Drive automation. Current confidential files remain strictly local on the Oceans laptop.
           </p>
         </div>
       </div>
@@ -517,7 +572,7 @@ export function ChapterOnboarding({ completedIds, onToggleCheck }: OnboardingPro
                 ['Days 1–5', 'Live observation of outgoing/training Diver, system provisioning (Quo, Check Point SASE VPN, portals), and report template anatomy.'],
                 ['Days 6–10', 'Guided drafting of sample cases, chronological supporting record extraction, bold/underline formatting, and Q&A.'],
                 ['Month 1', 'Independent preparation of prelims and supplementals with frequent physician review and feedback capture.'],
-                ['Months 2–3', 'Refining impairment rating calibration, apportionment reasoning, and Dr. Gupta’s stylistic nuances.'],
+                ['Months 2–3', 'Refining impairment calibration, apportionment reasoning, and Dr. Gupta’s stylistic preferences. When complex edits are needed, Dr. Gupta typically asks the Diver to make the revision directly so the preference sticks—archive these locally for future reference.'],
                 ['Beyond 3 Months', 'Full autonomous execution, proactive 1–2 month deadline buffering, and minimal revision requests.'],
               ].map(([period, desc]) => (
                 <tr key={period}>

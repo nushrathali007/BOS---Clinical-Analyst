@@ -35,4 +35,15 @@
   body {
     background: #ffffff !important;
   }
+
+  .print-chapter-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  article {
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
 }

@@ -184,7 +184,7 @@ export default function HeroAndNavigation({ onNavigateChapter }) {
             <button
               type="button"
               onMouseEnter={() => setActive(null)}
-              onClick={() => jumpToChapter('highlighting-lab')}
+              onClick={() => jumpToChapter('execution-highlighting')}
             >
               Highlighting Lab
             </button>
@@ -312,22 +312,25 @@ export default function HeroAndNavigation({ onNavigateChapter }) {
         {mobile && (
           <div className="mobile-menu">
             <button type="button" onClick={() => jumpToChapter('overview')}>
-              01–03. Foundation &amp; Client
+              01–03. Foundation, Client &amp; Initiatives
             </button>
             <button type="button" onClick={() => jumpToChapter('communication-templates')}>
-              04–06. Comms, Schedule &amp; Systems
-            </button>
-            <button type="button" onClick={() => jumpToChapter('onboarding-first-two-weeks')}>
-              07. First Two Weeks Plan
+              04–07. Comms, Schedule, Systems &amp; Onboarding
             </button>
             <button type="button" onClick={() => jumpToChapter('sibtf-sop')}>
-              08. SIBTF Report SOP (July 2026 Alert)
+              08. SOP 01 — SIBTF Reports (July 2026 Alert)
             </button>
-            <button type="button" onClick={() => jumpToChapter('highlighting-lab')}>
-              09. Medical Record Highlighting Lab
+            <button type="button" onClick={() => jumpToChapter('qme-ame-sop')}>
+              09. SOP 02 — QME &amp; AME (Initial + Follow-Up)
             </button>
-            <button type="button" onClick={() => jumpToChapter('execution-database')}>
-              10. Calendar SOP &amp; Evaluation Database
+            <button type="button" onClick={() => jumpToChapter('supplemental-sop')}>
+              10. SOP 03 — Supplemental Reports &amp; Prescriptions
+            </button>
+            <button type="button" onClick={() => jumpToChapter('deposition-sop')}>
+              11. SOP 04 — Deposition Preliminary Briefs
+            </button>
+            <button type="button" onClick={() => jumpToChapter('execution-highlighting')}>
+              12. Highlighting Lab, 3-Color Tracker &amp; Folders
             </button>
             <button
               type="button"

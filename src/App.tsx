@@ -5,6 +5,8 @@ import {
   BookOpen,
   ChevronDown,
   ChevronUp,
+  Download,
+  FileText,
   Printer,
   RotateCcw,
 } from 'lucide-react';
@@ -12,8 +14,12 @@ import HeroAndNavigation from './sections/hero-and-navigation/App.jsx';
 import './sections/hero-and-navigation/style.css';
 import oceansLogo from './assets/oceans-logo.svg';
 import {
+  CASE_TRACKER_URL,
   CHAPTERS,
   type ChapterId,
+  DEPO_CHECKLIST_ITEMS,
+  PPMC_PORTAL_URL,
+  QME_CHECKLIST_ITEMS,
   SIBTF_CHECKLIST_ITEMS,
   WEEK1_CHECKLIST,
   WEEK2_CHECKLIST,
@@ -30,10 +36,15 @@ import {
   ChapterSystemsSecurity,
 } from './components/ManualChaptersOperations';
 import {
-  ChapterExecutionDatabase,
-  ChapterHighlightingLab,
+  ChapterExecutionHighlighting,
   ChapterSibtfSop,
 } from './components/ManualChaptersClinical';
+import {
+  ChapterDepositionSop,
+  ChapterQmeAmeSop,
+  ChapterSupplementalSop,
+} from './components/ManualChaptersAdvancedSops';
+import { downloadCompleteManualDoc } from './utils/exportManual';
 
 const STORAGE_KEY = 'oceans_bos_diver_manual_checklist_v1';
 
@@ -46,6 +57,8 @@ const CHAPTER_GROUPS: Array<'Foundation' | 'Operations & Logistics' | 'Clinical 
 export default function App() {
   const [activeChapter, setActiveChapter] = useState<ChapterId>('overview');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [printScope, setPrintScope] = useState<'chapter' | 'full'>('chapter');
+  const [downloadMenuOpen, setDownloadMenuOpen] = useState(false);
   const [completedIds, setCompletedIds] = useState<Record<string, boolean>>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -56,6 +69,7 @@ export default function App() {
   });
 
   const workspaceRef = useRef<HTMLDivElement | null>(null);
+  const downloadMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     try {
@@ -64,6 +78,37 @@ export default function App() {
       // Ignore storage quota errors in restricted iframe environments
     }
   }, [completedIds]);
+
+  useEffect(() => {
+    const handleAfterPrint = () => {
+      setPrintScope('chapter');
+    };
+    window.addEventListener('afterprint', handleAfterPrint);
+    return () => window.removeEventListener('afterprint', handleAfterPrint);
+  }, []);
+
+  useEffect(() => {
+    if (!downloadMenuOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        downloadMenuRef.current &&
+        !downloadMenuRef.current.contains(event.target as Node)
+      ) {
+        setDownloadMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDownloadMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [downloadMenuOpen]);
 
   const handleNavigateChapter = (chapterId: ChapterId) => {
     setActiveChapter(chapterId);
@@ -82,8 +127,33 @@ export default function App() {
     setCompletedIds({});
   };
 
+  const handlePrintChapter = () => {
+    setDownloadMenuOpen(false);
+    setPrintScope('chapter');
+    window.setTimeout(() => window.print(), 60);
+  };
+
+  const handlePrintFullManual = () => {
+    setDownloadMenuOpen(false);
+    setPrintScope('full');
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        window.print();
+      }, 140);
+    });
+  };
+
+  const handleDownloadFullDoc = () => {
+    setDownloadMenuOpen(false);
+    downloadCompleteManualDoc();
+  };
+
   const totalChecklistItems =
-    WEEK1_CHECKLIST.length + WEEK2_CHECKLIST.length + SIBTF_CHECKLIST_ITEMS.length;
+    WEEK1_CHECKLIST.length +
+    WEEK2_CHECKLIST.length +
+    SIBTF_CHECKLIST_ITEMS.length +
+    QME_CHECKLIST_ITEMS.length +
+    DEPO_CHECKLIST_ITEMS.length;
   const completedCount = Object.values(completedIds).filter(Boolean).length;
 
   const currentIdx = CHAPTERS.findIndex((c) => c.id === activeChapter);
@@ -91,8 +161,8 @@ export default function App() {
   const nextChapter = currentIdx < CHAPTERS.length - 1 ? CHAPTERS[currentIdx + 1] : null;
   const currentMeta = CHAPTERS[currentIdx] ?? CHAPTERS[0];
 
-  const renderChapter = () => {
-    switch (activeChapter) {
+  const renderChapterById = (chapterId: ChapterId) => {
+    switch (chapterId) {
       case 'overview':
         return <ChapterOverview onNavigate={handleNavigateChapter} />;
       case 'client-practice':
@@ -119,10 +189,26 @@ export default function App() {
             onToggleCheck={handleToggleCheck}
           />
         );
-      case 'highlighting-lab':
-        return <ChapterHighlightingLab />;
-      case 'execution-database':
-        return <ChapterExecutionDatabase />;
+      case 'qme-ame-sop':
+        return (
+          <ChapterQmeAmeSop
+            completedIds={completedIds}
+            onToggleCheck={handleToggleCheck}
+            onNavigate={handleNavigateChapter}
+          />
+        );
+      case 'supplemental-sop':
+        return <ChapterSupplementalSop onNavigate={handleNavigateChapter} />;
+      case 'deposition-sop':
+        return (
+          <ChapterDepositionSop
+            completedIds={completedIds}
+            onToggleCheck={handleToggleCheck}
+            onNavigate={handleNavigateChapter}
+          />
+        );
+      case 'execution-highlighting':
+        return <ChapterExecutionHighlighting />;
       default:
         return <ChapterOverview onNavigate={handleNavigateChapter} />;
     }
@@ -155,25 +241,100 @@ export default function App() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {completedCount > 0 && (
               <button
                 type="button"
                 onClick={handleResetProgress}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset Checklists
               </button>
             )}
+
             <button
               type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#03456D] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#023250] transition-colors whitespace-nowrap"
+              onClick={handlePrintChapter}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-[#03456D] hover:text-[#03456D] transition-colors whitespace-nowrap shrink-0"
             >
               <Printer className="h-3.5 w-3.5" />
-              Print / Export PDF
+              Print Chapter
             </button>
+
+            <div className="relative" ref={downloadMenuRef}>
+              <button
+                type="button"
+                onClick={() => setDownloadMenuOpen((open) => !open)}
+                aria-expanded={downloadMenuOpen}
+                aria-haspopup="menu"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#03456D] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#023250] transition-colors whitespace-nowrap shrink-0"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download Complete Manual
+                <ChevronDown className="h-3.5 w-3.5 opacity-85" />
+              </button>
+
+              {downloadMenuOpen && (
+                <div
+                  role="menu"
+                  className="absolute right-0 z-30 mt-2 w-72 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
+                >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={handleDownloadFullDoc}
+                    className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-left hover:bg-[#EAF4F8] transition-colors"
+                  >
+                    <FileText className="mt-0.5 h-4 w-4 shrink-0 text-[#03456D]" />
+                    <span>
+                      <span className="block text-xs font-semibold text-slate-900">
+                        Complete Manual (.doc)
+                      </span>
+                      <span className="block text-[11px] text-slate-500">
+                        Download all 12 chapters, templates &amp; checklists as one editable Word file.
+                      </span>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={handlePrintFullManual}
+                    className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-left hover:bg-[#EAF4F8] transition-colors"
+                  >
+                    <Printer className="mt-0.5 h-4 w-4 shrink-0 text-[#03456D]" />
+                    <span>
+                      <span className="block text-xs font-semibold text-slate-900">
+                        Complete Manual (Print / Save PDF)
+                      </span>
+                      <span className="block text-[11px] text-slate-500">
+                        Print or save all 12 chapters together with page breaks between chapters.
+                      </span>
+                    </span>
+                  </button>
+
+                  <div className="my-1 border-t border-slate-100" />
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={handlePrintChapter}
+                    className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left hover:bg-slate-50 transition-colors"
+                  >
+                    <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+                    <span>
+                      <span className="block text-xs font-medium text-slate-700">
+                        Current Chapter Only (Ch. {currentMeta.number})
+                      </span>
+                      <span className="block text-[11px] text-slate-500">
+                        Print or save PDF for {currentMeta.shortTitle}.
+                      </span>
+                    </span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
@@ -220,7 +381,9 @@ export default function App() {
                         }`}
                       >
                         <span>
-                          <span className="font-mono text-xs mr-2 opacity-70 tabular-nums">{c.number}</span>
+                          <span className="font-mono text-xs mr-2 opacity-70 tabular-nums">
+                            {c.number}
+                          </span>
                           {c.shortTitle}
                         </span>
                       </button>
@@ -270,65 +433,110 @@ export default function App() {
                 </div>
               ))}
 
-              <div className="border-t border-slate-100 pt-4 px-2.5">
-                <p className="text-xs font-medium text-slate-500">Zero-PHI Training Standard</p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                  All records, ADJ numbers, and tracker rows in this manual are strictly de-identified.
-                </p>
+              <div className="border-t border-slate-100 pt-4 px-2.5 space-y-2.5">
+                <div>
+                  <p className="text-xs font-medium text-slate-600">Zero-PHI Training Standard</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                    All records, ADJ numbers, and tracker rows in this manual are strictly de-identified.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleDownloadFullDoc}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-[#03456D] hover:border-[#03456D] hover:bg-[#EAF4F8] transition-colors whitespace-nowrap"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Download Full Manual (.doc)
+                </button>
               </div>
             </nav>
           </aside>
 
-          {/* Main Chapter Reader */}
-          <main className="lg:col-span-9 min-w-0">
-            <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10">
-              {renderChapter()}
+          {/* Main Chapter Reader (switches cleanly to all 12 chapters during full-manual print) */}
+          <main className={printScope === 'full' ? 'lg:col-span-12 min-w-0' : 'lg:col-span-9 min-w-0'}>
+            {printScope === 'full' ? (
+              <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10 space-y-12">
+                <div className="border-b border-slate-200 pb-6">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#03456D]">
+                    Oceans Dive Manual v5 · Complete 12-Chapter Edition
+                  </p>
+                  <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-950">
+                    Oceans BOS Diver Manual — Dr. Sameer Gupta, MD (Sniffles &amp; Itch)
+                  </h1>
+                  <p className="mt-2 text-sm text-slate-600">
+                    Business Operations Specialist (BOS) Track · Zero-PHI De-Identified Operational Reference
+                  </p>
+                  <div className="no-print mt-4">
+                    <button
+                      type="button"
+                      onClick={() => setPrintScope('chapter')}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                      Return to Single-Chapter View
+                    </button>
+                  </div>
+                </div>
 
-              {/* Previous / Next Chapter Pagination */}
-              <div className="no-print mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
-                {prevChapter ? (
-                  <button
-                    type="button"
-                    onClick={() => handleNavigateChapter(prevChapter.id)}
-                    className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-left text-xs font-medium text-slate-700 hover:border-[#03456D] hover:text-[#03456D] transition-colors"
+                {CHAPTERS.map((chapter, idx) => (
+                  <section
+                    key={chapter.id}
+                    className={idx > 0 ? 'print-chapter-break pt-4' : undefined}
                   >
-                    <ArrowLeft className="h-4 w-4 shrink-0" />
-                    <span>
-                      <span className="block text-[11px] text-slate-400">Previous Chapter</span>
-                      <span className="font-semibold">
-                        {prevChapter.number}. {prevChapter.shortTitle}
-                      </span>
-                    </span>
-                  </button>
-                ) : (
-                  <div />
-                )}
+                    {renderChapterById(chapter.id)}
+                  </section>
+                ))}
+              </article>
+            ) : (
+              <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10">
+                {renderChapterById(activeChapter)}
 
-                {nextChapter ? (
-                  <button
-                    type="button"
-                    onClick={() => handleNavigateChapter(nextChapter.id)}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#03456D] px-4 py-2.5 text-right text-xs font-medium text-white hover:bg-[#023250] transition-colors"
-                  >
-                    <span>
-                      <span className="block text-[11px] text-[#CFE8F0]">Next Chapter</span>
-                      <span className="font-semibold">
-                        {nextChapter.number}. {nextChapter.shortTitle}
+                {/* Previous / Next Chapter Pagination */}
+                <div className="no-print mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
+                  {prevChapter ? (
+                    <button
+                      type="button"
+                      onClick={() => handleNavigateChapter(prevChapter.id)}
+                      className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-left text-xs font-medium text-slate-700 hover:border-[#03456D] hover:text-[#03456D] transition-colors"
+                    >
+                      <ArrowLeft className="h-4 w-4 shrink-0" />
+                      <span>
+                        <span className="block text-[11px] text-slate-400">Previous Chapter</span>
+                        <span className="font-semibold">
+                          {prevChapter.number}. {prevChapter.shortTitle}
+                        </span>
                       </span>
-                    </span>
-                    <ArrowRight className="h-4 w-4 shrink-0" />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handleNavigateChapter('overview')}
-                    className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-700 hover:border-[#03456D] hover:text-[#03456D] transition-colors"
-                  >
-                    Back to Chapter 01
-                  </button>
-                )}
-              </div>
-            </article>
+                    </button>
+                  ) : (
+                    <div />
+                  )}
+
+                  {nextChapter ? (
+                    <button
+                      type="button"
+                      onClick={() => handleNavigateChapter(nextChapter.id)}
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#03456D] px-4 py-2.5 text-right text-xs font-medium text-white hover:bg-[#023250] transition-colors"
+                    >
+                      <span>
+                        <span className="block text-[11px] text-[#CFE8F0]">Next Chapter</span>
+                        <span className="font-semibold">
+                          {nextChapter.number}. {nextChapter.shortTitle}
+                        </span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => handleNavigateChapter('overview')}
+                      className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-700 hover:border-[#03456D] hover:text-[#03456D] transition-colors"
+                    >
+                      Back to Chapter 01
+                    </button>
+                  )}
+                </div>
+              </article>
+            )}
           </main>
         </div>
       </div>
@@ -344,6 +552,12 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-slate-600">
+            <a href={CASE_TRACKER_URL} target="_blank" rel="noreferrer" className="hover:text-[#03456D]">
+              Case Tracker
+            </a>
+            <a href={PPMC_PORTAL_URL} target="_blank" rel="noreferrer" className="hover:text-[#03456D]">
+              PPMC Portal
+            </a>
             <a href="https://www.oceanstalent.com/" target="_blank" rel="noreferrer" className="hover:text-[#03456D]">
               Oceans Talent
             </a>

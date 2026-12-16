@@ -8,14 +8,14 @@
         "items": [
           { "code": "01", "title": "Introduction & Role Scope", "chapterId": "overview" },
           { "code": "02", "title": "Client & Sniffles & Itch", "chapterId": "client-practice" },
-          { "code": "03", "title": "Management & Autonomy", "chapterId": "management-escalation" }
+          { "code": "03", "title": "Management & Initiatives", "chapterId": "management-escalation" }
         ]
       },
       {
         "heading": "Operations",
         "items": [
           { "code": "04", "title": "Communication & Templates", "chapterId": "communication-templates" },
-          { "code": "05", "title": "Shift Schedule & Leave", "chapterId": "logistics-schedule" },
+          { "code": "05", "title": "Schedule, Routine & Leave", "chapterId": "logistics-schedule" },
           { "code": "06", "title": "Systems, VPN & Security", "chapterId": "systems-security" }
         ]
       },
@@ -31,9 +31,9 @@
     "ad": {
       "variant": "ocean",
       "kicker": "OCEANS DIVE MANUAL V5",
-      "metric": "BOS Track",
-      "label": "Lead Specialist Playbook",
-      "title": "Tailored for Dr. Sameer Gupta, MD (Internal Medicine QME, SIBTF & Supplementals). AOS excluded.",
+      "metric": "12 Chapters",
+      "label": "BOS Lead Specialist Playbook",
+      "title": "Complete de-identified workflows for Dr. Sameer Gupta, MD — including QME, Supplementals, Depositions & SIBTF.",
       "chapterId": "overview"
     }
   },
@@ -42,27 +42,27 @@
     "label": "Workflows",
     "columns": [
       {
-        "heading": "SIBTF Procedures",
+        "heading": "Evaluation SOPs",
         "items": [
-          { "code": "08", "title": "SOP 01 — SIBTF Report Workflow", "chapterId": "sibtf-sop" },
-          { "code": "EA", "title": "EAMS & Cover Letter Checks", "chapterId": "sibtf-sop" },
-          { "code": "WR", "title": "Post-Exam Work Restrictions", "chapterId": "sibtf-sop" }
+          { "code": "08", "title": "SOP 01 — SIBTF Reports", "chapterId": "sibtf-sop" },
+          { "code": "09", "title": "SOP 02 — QME & AME (Init + F/U)", "chapterId": "qme-ame-sop" },
+          { "code": "10", "title": "SOP 03 — Supplementals & Rx", "chapterId": "supplemental-sop" }
         ]
       },
       {
-        "heading": "Clinical Documentation",
+        "heading": "Depositions & Evidence",
         "items": [
-          { "code": "09", "title": "Medical Record Highlighting Lab", "chapterId": "highlighting-lab" },
-          { "code": "RX", "title": "In-Report Prescription Format", "chapterId": "execution-database" },
-          { "code": "PB", "title": "PubMed & AMA Guides Standards", "chapterId": "systems-security" }
+          { "code": "11", "title": "SOP 04 — Deposition Prelim Briefs", "chapterId": "deposition-sop" },
+          { "code": "12", "title": "Medical Record Highlighting Lab", "chapterId": "execution-highlighting" },
+          { "code": "RX", "title": "Prescriptions vs. Record Requests", "chapterId": "supplemental-sop" }
         ]
       },
       {
-        "heading": "Tracking & Scheduling",
+        "heading": "Tracking & Files",
         "items": [
-          { "code": "10", "title": "10-Step Calendar & Exam SOP", "chapterId": "execution-database" },
-          { "code": "DB", "title": "Evaluation Database Tracker", "chapterId": "execution-database" },
-          { "code": "DR", "title": "Pending QME & Supp. Roadmap", "chapterId": "execution-database" }
+          { "code": "CC", "title": "3-Color Tracker (Green/Yellow/Red)", "chapterId": "execution-highlighting" },
+          { "code": "FN", "title": "Sequential Local Folder Naming", "chapterId": "execution-highlighting" },
+          { "code": "CS", "title": "10-Step Calendar & Exam SOP", "chapterId": "execution-highlighting" }
         ]
       }
     ],
@@ -71,7 +71,7 @@
       "kicker": "LEGISLATIVE ALERT",
       "metric": "July 2026",
       "label": "SIBTF Qualification Update",
-      "title": "New SIBTF cases paused as of Dec 2026. Review eligibility rules before resuming in 2027.",
+      "title": "New SIBTF cases paused as of Dec 2026. Review eligibility criteria before resuming in 2027.",
       "chapterId": "sibtf-sop"
     }
   },
@@ -83,6 +83,7 @@
       {
         "heading": "Stakeholder Portals",
         "items": [
+          { "code": "CT", "title": "Medical-Legal Case Tracker", "externalUrl": "https://candid-lolly-6afec9.netlify.app/#metrics" },
           { "code": "AH", "title": "Arrowhead ShareFile", "externalUrl": "https://arrowheadeval.sharefile.com/" },
           { "code": "PM", "title": "PPMC Files Portal", "externalUrl": "https://files.ppmcltd.com/HTCOMNET/Default.aspx?action=download&file=Dr.%20S%20Gupta%2FBilled%20Reports/Flores%2C%20Fernando%20QME%2010.17.26%20SG.pdf" },
           { "code": "OM", "title": "OrganizeMed Dashboard (Paused)", "externalUrl": "https://doctor.organizemed.com/app/dashboard" },
@@ -93,8 +94,8 @@
         "heading": "Oceans & Security",
         "items": [
           { "code": "VP", "title": "Check Point SASE VPN & Quo", "chapterId": "systems-security" },
-          { "code": "AI", "title": "Zero-PHI & AI Guardrails", "chapterId": "systems-security" },
-          { "code": "PM", "title": "PubMed Literature Search", "externalUrl": "https://pubmed.ncbi.nlm.nih.gov/" },
+          { "code": "SC", "title": "Zero-PHI & Local Storage Rules", "chapterId": "systems-security" },
+          { "code": "PB", "title": "PubMed Literature Search", "externalUrl": "https://pubmed.ncbi.nlm.nih.gov/" },
           { "code": "SI", "title": "Sniffles & Itch Practice", "externalUrl": "https://snifflesanditch.com/" }
         ]
       }
@@ -114,29 +115,29 @@
     "twoCol": true,
     "columns": [
       {
-        "heading": "Daily Shift & Reports",
+        "heading": "Shift & Report Submissions",
         "items": [
-          { "code": "CI", "title": "Quo Clock-In Templates", "chapterId": "communication-templates" },
-          { "code": "CO", "title": "Quo Clock-Out Template", "chapterId": "communication-templates" },
-          { "code": "EM", "title": "Point-Wise Submission Email", "chapterId": "communication-templates" }
+          { "code": "CI", "title": "Quo Clock-In & Clock-Out", "chapterId": "communication-templates" },
+          { "code": "QM", "title": "Initial & Follow-Up QME Prelim", "chapterId": "communication-templates" },
+          { "code": "SP", "title": "Supplemental & Depo Emails", "chapterId": "communication-templates" }
         ]
       },
       {
         "heading": "Stakeholders & HR",
         "items": [
-          { "code": "MR", "title": "Pending History & ROR Follow-Up", "chapterId": "communication-templates" },
-          { "code": "MS", "title": "Misaddressed Supplemental Check", "chapterId": "communication-templates" },
-          { "code": "LV", "title": "5-Step Leave Request Flow", "chapterId": "logistics-schedule" }
+          { "code": "MR", "title": "Consolidated Missing Records", "chapterId": "communication-templates" },
+          { "code": "DT", "title": "Missing Deposition Transcript", "chapterId": "communication-templates" },
+          { "code": "LV", "title": "5-Step MIHCM Leave Flow", "chapterId": "logistics-schedule" }
         ]
       }
     ],
     "ad": {
       "variant": "ocean",
-      "kicker": "DAILY CADENCE",
-      "metric": "1–2 Months",
-      "label": "Proactive Completion Buffer",
-      "title": "Draft reports well ahead of deadline so Dr. Gupta can audit and submit at his preferred pace.",
-      "chapterId": "management-escalation"
+      "kicker": "COMPLETION RULE",
+      "metric": "Green on Send",
+      "label": "Diver Completion Milestone",
+      "title": "Mark QME, Supplemental & Depo assignments Green immediately upon emailing Dr. Gupta.",
+      "chapterId": "execution-highlighting"
     }
   }
 ]

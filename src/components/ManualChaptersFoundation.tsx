@@ -501,11 +501,97 @@ export function ChapterManagementEscalation({ onNavigate }: NavProps) {
             <h4 className="text-sm font-semibold text-slate-950">Handle Directly with Stakeholders</h4>
             <ul className="mt-3 space-y-2 text-sm text-slate-600">
               <li>• Supplemental request accidentally addressed to another physician.</li>
-              <li>• Missing applicant history or ROR prior to a scheduled evaluation.</li>
-              <li>• Missing supporting medical records or unclear administrative instructions.</li>
+              <li>• Missing applicant history, ROR, or deposition transcript before an assignment.</li>
+              <li>• Critical blockers (cover letter citing unprovided records or non-existent prior opinions — flag Red).</li>
               <li>• Routine portal account follow-ups once established in the role.</li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      {/* Delegation Split & Confirmed Role Boundaries */}
+      <section className="space-y-4">
+        <h3 className="text-xl font-semibold tracking-tight text-slate-950">
+          Delegation Boundaries &amp; Confirmed Non-Applicable Duties
+        </h3>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <h4 className="text-sm font-semibold text-slate-950">Core Clinical Duties (Medical Training Required)</h4>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              The primary purpose of this role is clinical interpretation: reviewing records, identifying subtle complications, causation analysis, AMA impairment rating, apportionment, work restrictions, future care, and answering attorney questions. These cannot be delegated to non-medical staff.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <h4 className="text-sm font-semibold text-slate-950">Administrative Duties &amp; Single-Diver Reality</h4>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Document retrieval, tracker updates, calendar maintenance, and routine missing-record follow-ups require limited medical expertise, but operations consist strictly of Dr. Gupta and one Diver—so the Diver handles both tracks.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            ['Formal Quarterly Goals', 'None — Driven by Incoming Cases'],
+            ['Weekly / Monthly Admin', 'None Outside Active Cases'],
+            ['Recruiting / Managing Staff', 'Not Applicable (1 Diver Only)'],
+            ['Billing & Cancellation Fees', 'Not Applicable (Stakeholders Bill)'],
+          ].map(([label, val]) => (
+            <div key={label} className="rounded-xl border border-slate-200 bg-[#F4F8FB] p-4">
+              <p className="text-xs font-medium text-slate-500">{label}</p>
+              <p className="mt-1 text-xs font-semibold text-slate-900">{val}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Observed Opportunities — Implemented Initiatives */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-xl font-semibold tracking-tight text-slate-950">
+              Observed Opportunities — Implemented Diver Initiatives
+            </h3>
+            <p className="mt-1 text-sm text-slate-500">
+              Operational improvements already built and deployed beyond baseline delegated duties.
+            </p>
+          </div>
+          <a
+            href="https://candid-lolly-6afec9.netlify.app/#metrics"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#03456D] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#023250] transition-colors whitespace-nowrap"
+          >
+            Open Medical-Legal Case Tracker
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+              <tr>
+                <th className="px-5 py-3">Observed Opportunity</th>
+                <th className="px-5 py-3">Implemented Initiative</th>
+                <th className="px-5 py-3">Operational Benefit</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {[
+                ['Limited visibility of pending deadlines & metrics', 'Built a dedicated Medical-Legal Case Tracker web dashboard', 'Centralized workload, due dates, history & analytics'],
+                ['Disconnected Sheets, Calendar, Tasks & Gmail', 'Engineered Google Apps Script automation across Workspace', 'Automated reminders, tasks & historical Drive folders'],
+                ['Identifying pending vs. blocked cases rapidly', 'Implemented 3-color status system (Green / Yellow / Red ISSUES)', 'Instant visual triage in tracker and macOS Finder'],
+                ['Long, messy folder names for repeat applicants', 'Introduced sequential folder naming (Applicant A, 2, 3)', 'Clean retrieval cross-referenced to tracker history'],
+                ['Repetitive stakeholder follow-ups & clinical QA', 'Standardized follow-up templates & local reference archive', 'Faster outreach and consistent physician alignment'],
+                ['Single-point-of-failure tracking risk', 'Retained Google Sheets Evaluation Database as live backup', 'Guaranteed operational continuity'],
+              ].map(([opp, init, ben]) => (
+                <tr key={opp}>
+                  <td className="px-5 py-3.5 text-slate-600">{opp}</td>
+                  <td className="px-5 py-3.5 font-medium text-slate-900">{init}</td>
+                  <td className="px-5 py-3.5 text-[#035D44] font-medium">{ben}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
     </div>

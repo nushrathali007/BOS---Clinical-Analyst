@@ -164,7 +164,9 @@ export default function HeroAndNavigation({ onNavigateChapter }) {
             }}
             title="Oceans BOS Diver Manual — Right-click for quick actions"
           >
-            <img src={oceansLogo} alt="Oceans" />
+            <span className="oceans-liquid-glass">
+              <img src={oceansLogo} alt="Oceans" />
+            </span>
           </a>
 
           <div className="navlinks">
@@ -359,11 +361,6 @@ export default function HeroAndNavigation({ onNavigateChapter }) {
             <CTA
               label="Explore Manual"
               onClick={() => jumpToChapter('overview')}
-            />
-            <CTA
-              demo
-              label="SIBTF SOP"
-              onClick={() => jumpToChapter('sibtf-sop')}
             />
           </div>
 

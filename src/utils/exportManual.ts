@@ -140,6 +140,14 @@ function buildCompleteManualHtml(): string {
       border-collapse: collapse;
       margin: 8px 0 14px 0;
       font-size: 9.5pt;
+      table-layout: fixed;
+    }
+    thead {
+      display: table-header-group;
+    }
+    tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
     th {
       background: #03456D;
@@ -147,23 +155,28 @@ function buildCompleteManualHtml(): string {
       text-align: left;
       padding: 6px 8px;
       border: 1px solid #03456D;
+      word-wrap: break-word;
     }
     td {
       padding: 6px 8px;
       border: 1px solid #CBD5E1;
       vertical-align: top;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
     }
     .cover {
       border: 1px solid #CBD5E1;
       background: #F8FAFC;
       padding: 16px 20px;
       margin-bottom: 16px;
+      page-break-inside: avoid;
     }
     .alert-yellow {
       background: #FEF9C3;
       border: 1.5px solid #CA8A04;
       padding: 10px 14px;
       margin: 10px 0 14px 0;
+      page-break-inside: avoid;
     }
     .box {
       border: 1px solid #CBD5E1;
@@ -456,26 +469,26 @@ function buildCompleteManualHtml(): string {
     <li><strong>PPMC:</strong> Often requires retrieving prior billed reports from the PPMC Files Portal (<a href="${escapeHtml(PPMC_PORTAL_URL)}">PPMC Portal</a>) to establish baseline formatting and prior opinions.</li>
     <li><strong>Mandatory Raw-Record Audit:</strong> Always cross-check raw records against the provided chronology/ROR to catch omitted labs, imaging, or subtle findings (e.g., distal neuropathy, elevated HbA1c, endoscopy biopsy vs. visual findings).</li>
   </ul>
-  <h3>Strict Boundary: Prescriptions vs. Written Record Requests</h3>
+  <h3>General Practice: Prescriptions vs. Written Record Requests</h3>
   <table>
     <thead>
-      <tr><th>Item Type</th><th>Allowed Inside In-Report Prescription Box?</th><th>Required Handling</th></tr>
+      <tr><th>Item Type</th><th>Typical Prescription Usage</th><th>Recommended Handling</th></tr>
     </thead>
     <tbody>
       <tr>
         <td><strong>Diagnostic Tests &amp; Labs</strong> (e.g., Echocardiogram, HbA1c, PFTs, EGD, EMG/NCS, Sleep Study)</td>
         <td><strong>YES &mdash; Embed Prescription</strong></td>
-        <td>Include clean de-identified In-Report Prescription block naming exact diagnostic tests requested.</td>
+        <td>Include clean In-Report Prescription block naming exact diagnostic tests requested.</td>
       </tr>
       <tr>
         <td><strong>Historical Medical Records / Charts / Transcripts</strong></td>
-        <td><strong>NO &mdash; Never on a Prescription</strong></td>
-        <td>Place strictly in a <strong>Written Request for Medical Records</strong> section inside the report body.</td>
+        <td><strong>Typically Written (Prescription Optional)</strong></td>
+        <td>Usually placed in a <strong>Written Request for Medical Records</strong> section inside the report body, though a prescription can occasionally be used when appropriate.</td>
       </tr>
     </tbody>
   </table>
   <div class="box">
-    <p style="margin:0 0 6px 0;"><strong>De-Identified In-Report Prescription Specimen (Tests Only)</strong></p>
+    <p style="margin:0 0 6px 0;"><strong>In-Report Prescription Specimen (Typically Investigations)</strong></p>
     <p style="margin:0;font-size:9.5pt;"><strong>SNIFFLES &amp; ITCH &mdash; SAMEER GUPTA, MD</strong> &nbsp;|&nbsp; 41715 Winchester Rd, Ste 206, Temecula, CA 92590<br/>
     <strong>Patient:</strong> [Applicant Name] &nbsp;|&nbsp; <strong>DOB:</strong> [MM/DD/YYYY] &nbsp;|&nbsp; <strong>Date:</strong> [MM/DD/YYYY]<br/>
     <strong>Rx / Diagnostic Orders:</strong><br/>
@@ -492,7 +505,7 @@ function buildCompleteManualHtml(): string {
     <li>Select optimal archetype (Comprehensive, Partial, or Direct-Response).</li>
     <li>Update diagnoses, supporting excerpts (bold + underline, dates unhighlighted), and clinical reasoning.</li>
     <li>Address every attorney question explicitly and accurately.</li>
-    <li>Separate diagnostic Prescriptions (tests only) from Written Record Requests (records only).</li>
+    <li>Generally use diagnostic Prescriptions for investigations and Written Record Requests for historical records (though record requests may occasionally be placed on a prescription when appropriate).</li>
     <li>Audit for internal consistency, email Dr. Gupta with point-wise summary, and mark <strong>Completed (Green)</strong>.</li>
   </ol>
 

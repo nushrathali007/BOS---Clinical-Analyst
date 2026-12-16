@@ -127,20 +127,31 @@ export default function App() {
     setCompletedIds({});
   };
 
+  const triggerCleanPrint = () => {
+    const run = () => {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          window.print();
+        });
+      });
+    };
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(run).catch(run);
+    } else {
+      window.setTimeout(run, 100);
+    }
+  };
+
   const handlePrintChapter = () => {
     setDownloadMenuOpen(false);
     setPrintScope('chapter');
-    window.setTimeout(() => window.print(), 60);
+    triggerCleanPrint();
   };
 
   const handlePrintFullManual = () => {
     setDownloadMenuOpen(false);
     setPrintScope('full');
-    window.requestAnimationFrame(() => {
-      window.setTimeout(() => {
-        window.print();
-      }, 140);
-    });
+    triggerCleanPrint();
   };
 
   const handleDownloadFullDoc = () => {
@@ -215,7 +226,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7FAFC] text-slate-900">
+    <div className="min-h-screen bg-transparent text-slate-900">
       {/* Captured 21st.dev Hero and Navigation Section (Scoped & Adapted for Oceans BOS Diver Manual) */}
       <div className="hero-and-navigation-root">
         <HeroAndNavigation onNavigateChapter={handleNavigateChapter} />
@@ -235,10 +246,6 @@ export default function App() {
             <span>BOS Track (AOS Excluded)</span>
             <span aria-hidden="true">·</span>
             <span>Client: Dr. Sameer Gupta, MD (Sniffles &amp; Itch)</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-medium text-slate-800 tabular-nums">
-              Checklist Progress: {completedCount}/{totalChecklistItems}
-            </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -545,7 +552,9 @@ export default function App() {
       <footer className="no-print mt-12 border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-6 px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
-            <img src={oceansLogo} alt="Oceans" className="h-6 w-auto" />
+            <span className="oceans-liquid-glass">
+              <img src={oceansLogo} alt="Oceans" className="h-6 w-auto" />
+            </span>
             <span className="text-xs text-slate-500">
               BOS Diver Manual · Dr. Sameer Gupta, MD (Sniffles &amp; Itch)
             </span>

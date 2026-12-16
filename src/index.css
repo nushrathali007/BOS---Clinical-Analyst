@@ -8,6 +8,29 @@
     color: #0f172a;
   }
 
+  body {
+    position: relative;
+    background-color: #f7fafc;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('/oceans-bg-pattern.png');
+    background-repeat: repeat;
+    background-size: 680px auto;
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
   code,
   pre,
   .font-mono {
@@ -26,24 +49,185 @@
   max-width: none;
 }
 
+/* Minimal Liquid-Glass Logo Reveal (Oceans Edition) */
+@keyframes oceans-glass-reveal {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes oceans-glass-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.oceans-liquid-glass {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  animation: oceans-glass-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.oceans-liquid-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
+  pointer-events: none;
+  animation: oceans-glass-sheen 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.2s 1 both;
+}
+
+.oceans-liquid-glass:hover::after {
+  animation: oceans-glass-sheen 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oceans-liquid-glass,
+  .oceans-liquid-glass::after {
+    animation: none;
+  }
+}
+
+@page {
+  size: letter;
+  margin: 0.6in 0.55in;
+}
+
 @media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
   .hero-and-navigation-root,
   .no-print {
     display: none !important;
   }
 
-  body {
-    background: #ffffff !important;
+  /* Switch outer grid/flex shells to clean block flow so nothing clips */
+  main,
+  article,
+  .print-block-flow {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Prevent horizontal clipping on scrollable tables & cards */
+  .overflow-x-auto,
+  .overflow-hidden,
+  .overflow-auto {
+    overflow: visible !important;
+  }
+
+  /* Clean tables with repeating headers & non-splitting rows */
+  table {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9pt !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tr,
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  th,
+  td {
+    padding: 6px 8px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  pre,
+  code {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  /* Keep headings attached to their content */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Keep compact cards & callouts intact */
+  .rounded-xl,
+  .rounded-lg {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    box-shadow: none !important;
+  }
+
+  /* Allow large wrapper sections and tables to paginate naturally */
+  section,
+  article,
+  .space-y-10,
+  .space-y-8,
+  .space-y-6 {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
   }
 
   .print-chapter-break {
-    break-before: page;
-    page-break-before: always;
-  }
-
-  article {
-    border: none !important;
-    padding: 0 !important;
-    box-shadow: none !important;
+    break-before: page !important;
+    page-break-before: always !important;
   }
 }

@@ -114,47 +114,16 @@ export function ChapterOverview({ onNavigate }: NavProps) {
         </div>
       </section>
 
-      {/* Oceans Manual Governance Rules */}
-      <section className="rounded-xl border border-slate-200 bg-[#F4F8FB] p-6">
-        <div className="flex items-center gap-2.5">
-          <ShieldCheck className="h-5 w-5 text-[#03456D]" />
-          <h3 className="text-base font-semibold text-slate-950">
-            Oceans Dive Manual v5 Governance Requirements
-          </h3>
-        </div>
-        <div className="mt-4 grid grid-cols-1 gap-3 text-sm text-slate-700 sm:grid-cols-2">
-          {[
-            'Preserve original Sales Intake Notes without editing.',
-            'Update client preferences, contacts, and SOPs weekly.',
-            'Customize BOS SOPs extensively around actual medical-legal responsibilities.',
-            'Exclude AOS, CMS, COS, FAS, FOS, MOS, and Pirate SOP tracks.',
-            'Never include passwords, payment details, or real patient identifiers (PHI).',
-            'Ensure another medically trained Diver can transition into the role smoothly.',
-          ].map((rule) => (
-            <div key={rule} className="flex items-start gap-2.5">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#035D44]" />
-              <span>{rule}</span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-5 flex flex-wrap gap-3 pt-4 border-t border-slate-200/80">
-          <button
-            type="button"
-            onClick={() => onNavigate('client-practice')}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#03456D] px-4 py-2 text-xs font-medium text-white hover:bg-[#023250] transition-colors whitespace-nowrap"
-          >
-            Next: Client &amp; Practice Overview
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('sibtf-sop')}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap"
-          >
-            Jump to SIBTF SOP (July 2026 Alert)
-          </button>
-        </div>
-      </section>
+      <div className="no-print flex flex-wrap gap-3 pt-2">
+        <button
+          type="button"
+          onClick={() => onNavigate('client-practice')}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#03456D] px-4 py-2 text-xs font-medium text-white hover:bg-[#023250] transition-colors whitespace-nowrap"
+        >
+          Next: Client &amp; Practice Overview
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </button>
+      </div>
     </div>
   );
 }

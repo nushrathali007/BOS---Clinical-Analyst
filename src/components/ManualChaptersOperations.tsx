@@ -177,8 +177,28 @@ export function ChapterCommunicationTemplates() {
   );
 }
 
+const QWO_LOGIN_TEMPLATE = `Logging on async + sync <MM/DD>
+- Work on pending supplementals
+- Work on pending QME prelims`;
+
+const QWO_LOGOUT_TEMPLATE = `Logging off async + sync <MM/DD>
+- Worked on [Applicant A] supplemental
+- Worked on [Applicant B] QME prelim
+- Worked on [Applicant C] QME prelim`;
+
 export function ChapterLogisticsSchedule() {
   const [timeMode, setTimeMode] = useState<'standard' | 'dst'>('standard');
+  const [copiedQwo, setCopiedQwo] = useState<'all' | 'login' | 'logout' | null>(null);
+
+  const handleCopyQwo = async (key: 'all' | 'login' | 'logout', text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // ignore if clipboard API blocked
+    }
+    setCopiedQwo(key);
+    setTimeout(() => setCopiedQwo(null), 1800);
+  };
 
   return (
     <div className="space-y-10">
@@ -313,6 +333,132 @@ export function ChapterLogisticsSchedule() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* QWO Daily Login & Logout Format */}
+      <section className="rounded-xl border border-slate-200 bg-[#F4F8FB] p-6 space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-start gap-2.5">
+            <MessageSquare className="h-5 w-5 text-[#03456D] mt-0.5 shrink-0" />
+            <div>
+              <h3 className="text-lg font-semibold tracking-tight text-slate-950">
+                QWO Daily Login &amp; Logout Format
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                Send at the start and end of every shift in QWO. Keep login messages concise with general work categories and list specific completed/progressed cases at logout.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              handleCopyQwo(
+                'all',
+                `${QWO_LOGIN_TEMPLATE}\n\n${QWO_LOGOUT_TEMPLATE}`
+              )
+            }
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#03456D] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#023250] transition-colors whitespace-nowrap"
+          >
+            {copiedQwo === 'all' ? (
+              <>
+                <Check className="h-3.5 w-3.5" />
+                Copied
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" />
+                Copy Login &amp; Logout Format
+              </>
+            )}
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {/* Login Chat Bubble */}
+          <div className="rounded-xl border border-[#03456D]/15 bg-white p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex h-2 w-2 rounded-full bg-[#03456D]" />
+                  <span className="text-xs font-semibold uppercase tracking-wide text-[#03456D]">
+                    Shift Login · Start of Day
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopyQwo('login', QWO_LOGIN_TEMPLATE)}
+                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+                >
+                  {copiedQwo === 'login' ? (
+                    <>
+                      <Check className="h-3 w-3 text-[#03456D]" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3 text-slate-500" />
+                      Copy Login
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="mt-3.5 flex justify-end">
+                <div className="w-full rounded-2xl rounded-tr-sm bg-[#03456D] px-4 py-3 text-white shadow-sm">
+                  <pre className="whitespace-pre-wrap font-mono text-xs leading-6 text-white/95">
+                    {QWO_LOGIN_TEMPLATE}
+                  </pre>
+                </div>
+              </div>
+            </div>
+            <p className="mt-2.5 text-right text-[11px] text-slate-400">
+              Sent via QWO · Clinical Analyst
+            </p>
+          </div>
+
+          {/* Logout Chat Bubble */}
+          <div className="rounded-xl border border-[#03456D]/15 bg-white p-4 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+                  <span className="text-xs font-semibold uppercase tracking-wide text-[#03456D]">
+                    Shift Logout · End of Day
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopyQwo('logout', QWO_LOGOUT_TEMPLATE)}
+                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 transition-colors"
+                >
+                  {copiedQwo === 'logout' ? (
+                    <>
+                      <Check className="h-3 w-3 text-[#03456D]" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3 text-slate-500" />
+                      Copy Logout
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="mt-3.5 flex justify-end">
+                <div className="w-full rounded-2xl rounded-tr-sm bg-[#03456D] px-4 py-3 text-white shadow-sm">
+                  <pre className="whitespace-pre-wrap font-mono text-xs leading-6 text-white/95">
+                    {QWO_LOGOUT_TEMPLATE}
+                  </pre>
+                </div>
+              </div>
+            </div>
+            <p className="mt-2.5 text-right text-[11px] text-slate-400">
+              Sent via QWO · Clinical Analyst
+            </p>
+          </div>
         </div>
       </section>
 

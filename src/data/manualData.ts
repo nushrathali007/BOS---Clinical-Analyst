@@ -106,7 +106,7 @@ export const CHAPTERS: ChapterMeta[] = [
     title: 'SOP 02 — QME & AME Evaluations (Initial & Follow-Up)',
     shortTitle: 'SOP 02: QME & AME',
     group: 'Clinical SOPs & Labs',
-    summary: 'Combined QME/AME workflow covering initial 3-stage prep, follow-up opinion carry-forward, ADLs, ROS cleanup, and Word comments.',
+    summary: 'Complete 3-stage Initial & Follow-Up QME/AME workflows, opinion carry-forward, published literature, combined ROR, and Word comments.',
     status: 'Includes Drafts',
   },
   {
@@ -200,9 +200,9 @@ export const SEARCH_INDEX: SearchableItem[] = [
     id: 's-submission-emails',
     chapterId: 'communication-templates',
     category: 'Templates',
-    title: 'Submission Emails — Supplemental, Initial QME, Follow-Up QME & Deposition',
-    excerpt: 'Point-wise Gmail templates for every report type including QME "Changes I made", Follow-Up carried-forward sections, and Deposition snapshots.',
-    keywords: 'gmail email submission bullet points causation qme prelim follow up deposition changes i made',
+    title: 'Submission Emails — Supplemental, Initial QME, Follow-Up QME (Prelim & Final) & Deposition',
+    excerpt: 'Point-wise Gmail templates for every report type including QME "Changes I made", Follow-Up prelim & consolidated finalization, and Deposition snapshots.',
+    keywords: 'gmail email submission bullet points causation qme prelim follow up finalization research deposition changes i made',
   },
   {
     id: 's-missing-emails',
@@ -256,9 +256,9 @@ export const SEARCH_INDEX: SearchableItem[] = [
     id: 's-qme-ame',
     chapterId: 'qme-ame-sop',
     category: 'SOPs',
-    title: 'SOP 02 — QME & AME Evaluations (Initial & Follow-Up Re-Evaluations)',
-    excerpt: 'Identical workflow for QME/AME. Initial 3-stage prep (ADLs updated twice, negative ROS removed, Word comments removed at final) vs. Follow-Up opinion carry-forward.',
-    keywords: 'qme ame initial follow up re-evaluation prelim finalized adl ros word comments physical exam vitals carry forward',
+    title: 'SOP 02 — QME & AME Evaluations (Initial & Follow-Up 3-Stage)',
+    excerpt: 'Verified 3-stage Initial and Follow-Up QME/AME workflows: opinion carry-forward, P&S contradiction resolution, published medical research, combined AA+DA ROR, ADLs, ROS cleanup, and Word comments.',
+    keywords: 'qme ame initial follow up re-evaluation prelim finalized adl ros word comments physical exam vitals carry forward combined ror supporting research literature mmi apportionment',
   },
   {
     id: 's-supplemental',
@@ -442,6 +442,33 @@ Changes I made:
   - [Additional condition 1]
   - [Additional condition 2]
 - Added Word comments explaining all changes made.
+
+Best regards,
+[Diver Name]`,
+  },
+  {
+    id: 'gmail-qme-followup-final',
+    label: 'Follow-Up QME / AME Finalization',
+    platform: 'Client Gmail',
+    whenToUse: 'Submitting a finalized post-evaluation follow-up QME/AME report — consolidate all updates (including supporting medical research) into a single email.',
+    subject: '[Applicant Name] – QME – Follow-up',
+    body: `Hi Dr. Sameer,
+
+Please find attached the finalized follow-up QME report.
+
+Changes I made:
+- Updated Current Diagnosis.
+  - Incorporated additional medical records and examination findings.
+- Added supporting published medical research.
+- Updated Causation.
+- Updated P&S.
+  - MMI established as of [date].
+- Updated Impairment.
+  - [Condition] – [Percentage]% WPI.
+- Updated Apportionment.
+  - Maintained previously expressed opinion (updated reasoning).
+- Updated Work Restrictions.
+- Updated Future Medical Care.
 
 Best regards,
 [Diver Name]`,
@@ -730,15 +757,16 @@ export const QME_CHECKLIST_ITEMS = [
   'Reviewed all stakeholder documents (raw records, hyperlinked PDF, editable ROR, AA & DA cover letters, panel letter)',
   'Verified demographic details, WCAB/ADJ number, and injury dates via CA EAMS portal and attached EAMS screenshot',
   'Attached relevant Applicant Attorney and Defense/Insurance cover letter screenshots in introductory section',
-  'Follow-Up ONLY: Reviewed all prior reports & depositions chronologically and carried forward latest confirmed opinion sections (checked for internal contradictions)',
+  'Follow-Up ONLY: Reviewed all prior reports & depositions chronologically and carried forward latest confirmed opinion sections',
+  'Audited carried-forward sections for internal contradictions (e.g., conflicting P&S/MMI header vs. narrative) and resolved at finalization',
   'Independently inspected raw medical records (not just ROR) to spot additional internal medicine conditions and omissions',
   'Updated historian-provided ADLs where supported by medical records and added Word comments explaining rationale',
   'Removed negative Review of Systems (ROS) findings and empty system headings so Dr. Gupta scans cleanly',
-  'Drafted Current Diagnosis paragraphs (keeping provisional wording like “Possible hypertension” in prelims) + supporting excerpts & raw record screenshots',
-  'Inserted and applied bold + underline highlighting to the Review of Records (or combined AA + DA ROR)',
-  'Emailed Dr. Gupta a concise “Changes I made” summary and marked tracker/folder Completed – Prelim (Yellow)',
-  'Post-Appointment Finalization: Updated Present Complaints, second-pass ADLs, Physical Exam vitals/findings, written record requests, and embedded diagnostic Prescriptions',
-  'Post-Appointment Finalization: Removed all preliminary Word comments & unused template options; marked Completed – Initial Evaluation or Completed – F/U (Green)',
+  'Drafted Current Diagnosis paragraphs (keeping provisional wording in prelims) + bold/underlined excerpts & raw record screenshots',
+  'Where appropriate, incorporated accurately cited published medical literature directly supporting clinical reasoning',
+  'Incorporated and highlighted the complete ROR (or full combined AA + DA ROR) preserving original cell-text verbatim',
+  'Post-Appointment Finalization: Updated exam findings, AMA Guides impairment, apportionment (checking prior % first), work restrictions (deferring unrelated specialties), FMC, and embedded diagnostic Prescriptions',
+  'Post-Appointment Finalization: Removed all preliminary Word comments & unused options; consolidated all changes into one submission email; marked Completed – Initial Evaluation or Completed – F/U (Green)',
 ];
 
 export const DEPO_CHECKLIST_ITEMS = [

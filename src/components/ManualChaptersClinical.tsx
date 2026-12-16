@@ -732,11 +732,11 @@ export function ChapterExecutionHighlighting() {
             <h3 className="text-base font-semibold text-slate-950">Remaining Pending Confirmations</h3>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-slate-600">
-            All core Foundation, Operations, SIBTF, Deposition, Supplemental, Prescription, and Initial QME/AME SOPs are now documented. Only two items remain awaiting final review:
+            All Foundation, Operations, SIBTF, Deposition, Supplemental, Prescription, and complete 3-stage Initial &amp; Follow-Up QME/AME examples are now documented. Remaining items awaiting final sign-off:
           </p>
           <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-700">
-            <li>• <strong>Follow-Up QME Finalization (Stage 3):</strong> Awaiting final post-appointment follow-up comparison.</li>
-            <li>• <strong>Consolidated Independent QA Audit Procedures:</strong> General non-AI verification checklist across report types.</li>
+            <li>• <strong>Consolidated QME/AME Clarifications:</strong> Finalizing general norms (ideal prelim lead time, exam-note handoff, literature discretion, administrative placeholder ownership).</li>
+            <li>• <strong>Email Template Consolidation &amp; Cross-Report QA:</strong> Final review of standardized submission templates and unified independent QA procedures.</li>
           </ul>
         </div>
       </div>

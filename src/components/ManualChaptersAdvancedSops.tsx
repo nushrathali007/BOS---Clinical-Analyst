@@ -24,7 +24,7 @@ interface ChecklistNavProps {
 }
 
 export function ChapterQmeAmeSop({ completedIds, onToggleCheck, onNavigate }: ChecklistNavProps) {
-  const [evalType, setEvalType] = useState<'initial' | 'followup'>('initial');
+  const [evalType, setEvalType] = useState<'initial' | 'followup' | 'matrix'>('initial');
   const doneCount = QME_CHECKLIST_ITEMS.filter((_, i) => completedIds[`qme-${i}`]).length;
 
   return (
@@ -37,13 +37,13 @@ export function ChapterQmeAmeSop({ completedIds, onToggleCheck, onNavigate }: Ch
           SOP 02 — QME &amp; AME Evaluations (Initial &amp; Follow-Up)
         </h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
-          QME and AME evaluations follow the identical preparation and finalization workflow. Switch between <strong>Initial Evaluations</strong> and <strong>Follow-Up (Re-Evaluations)</strong> below to inspect exact stage-by-stage requirements.
+          QME and AME evaluations follow an identical 3-stage operational structure. Switch between <strong>Initial</strong>, <strong>Follow-Up (Re-Evaluation)</strong>, and the <strong>Consolidated Comparison Matrix</strong> below.
         </p>
       </div>
 
       {/* Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center rounded-lg bg-slate-100 p-1">
+        <div className="inline-flex flex-wrap items-center rounded-lg bg-slate-100 p-1">
           <button
             type="button"
             onClick={() => setEvalType('initial')}
@@ -51,7 +51,7 @@ export function ChapterQmeAmeSop({ completedIds, onToggleCheck, onNavigate }: Ch
               evalType === 'initial' ? 'bg-white text-slate-950 shadow-sm' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Initial QME / AME (3-Stage Verified)
+            Initial QME / AME (3-Stage)
           </button>
           <button
             type="button"
@@ -60,20 +60,29 @@ export function ChapterQmeAmeSop({ completedIds, onToggleCheck, onNavigate }: Ch
               evalType === 'followup' ? 'bg-white text-slate-950 shadow-sm' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Follow-Up / Re-Evaluation (Prelim Verified)
+            Follow-Up / Re-Eval (3-Stage)
+          </button>
+          <button
+            type="button"
+            onClick={() => setEvalType('matrix')}
+            className={`rounded-md px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+              evalType === 'matrix' ? 'bg-white text-slate-950 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            Initial vs. Follow-Up Matrix
           </button>
         </div>
 
         <button
           type="button"
           onClick={() => onNavigate('communication-templates')}
-          className="text-xs font-medium text-[#03456D] hover:underline"
+          className="text-xs font-medium text-[#03456D] hover:underline whitespace-nowrap"
         >
-          Open Copyable QME Prelim Emails →
+          Open Copyable QME Emails →
         </button>
       </div>
 
-      {evalType === 'initial' ? (
+      {evalType === 'initial' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             <div className="rounded-xl border border-slate-200 bg-white p-5">
@@ -119,57 +128,117 @@ export function ChapterQmeAmeSop({ completedIds, onToggleCheck, onNavigate }: Ch
             </p>
           </div>
         </div>
-      ) : (
+      )}
+
+      {evalType === 'followup' && (
         <div className="space-y-6">
-          <div className="rounded-xl border border-[#B8D7E6] bg-[#EAF4F8] p-5 flex items-start gap-3">
-            <Stethoscope className="mt-0.5 h-5 w-5 shrink-0 text-[#03456D]" />
-            <div className="text-sm text-slate-800">
-              <p className="font-semibold text-[#03456D]">
-                Core Follow-Up Difference: Carry Forward All 7 Prior Opinion Sections
-              </p>
-              <p className="mt-1 leading-relaxed">
-                Unlike an Initial QME prelim (where opinion templates stay blank until the exam), a Follow-Up prelim carries forward Dr. Gupta’s latest confirmed opinions from the most recent supplemental or re-evaluation—giving him immediate continuity during the appointment—while independently auditing newly received AA + DA records for additional internal medicine conditions.
-              </p>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
+              <p className="font-mono text-xs font-semibold text-[#03456D]">Stage 1 · Prior Reports &amp; Intake</p>
+              <h3 className="mt-1.5 text-base font-semibold text-slate-950">Historical &amp; Interval Baseline</h3>
+              <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-600">
+                <li>• Review all prior medical-legal reports &amp; deposition transcripts chronologically.</li>
+                <li>• Identify Dr. Gupta’s latest confirmed opinions across all 7 clinical opinion sections.</li>
+                <li>• Review current cover letters, interval history, updated PMH, and newly supplied AA + DA records.</li>
+                <li>• Flag any internal contradictions carried in prior reports before drafting.</li>
+              </ul>
+            </div>
+
+            <div className="rounded-xl border border-[#B8D7E6] bg-[#F4F8FB] p-5">
+              <p className="font-mono text-xs font-semibold text-[#03456D]">Stage 2 · Follow-Up Prelim (Yellow)</p>
+              <h3 className="mt-1.5 text-base font-semibold text-slate-950">Carry Forward &amp; Audit</h3>
+              <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-700">
+                <li>• Carry forward Current Diagnosis, Causation, P&amp;S, Impairment, Apportionment, Work Restrictions &amp; Future Care from latest prior report.</li>
+                <li>• Attach EAMS + current cover letter screenshots and add newly received evidence &amp; additional internal medicine conditions.</li>
+                <li>• Use <strong>Word comments</strong> to distinguish newly added records/conditions from carried-forward opinions.</li>
+                <li>• Email concise “Changes I made” summary; mark <strong>Completed – Prelim (Yellow)</strong>.</li>
+              </ul>
+            </div>
+
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-5">
+              <p className="font-mono text-xs font-semibold text-[#035D44]">Stage 3 · Post-Exam Finalization (Green)</p>
+              <h3 className="mt-1.5 text-base font-semibold text-slate-950">Resolve, Update &amp; Finalize</h3>
+              <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-700">
+                <li>• Update Current Diagnosis with exam findings, new records, contributing factors, and clarify any unevaluated conditions.</li>
+                <li>• Resolve any carried-forward P&amp;S/MMI wording contradictions; establish MMI as of re-evaluation date when instructed.</li>
+                <li>• Update AMA Guides Impairment (exam + objective evidence + treatment history + table/class/WPI); review prior Apportionment % before updating reasoning.</li>
+                <li>• Clarify internal-medicine Work Restrictions (deferring unrelated specialties) &amp; update Future Medical Care.</li>
+                <li>• Incorporate complete <strong>combined AA + DA ROR</strong> verbatim, remove all Word comments, send one consolidated email, and mark <strong>Completed – F/U (Green)</strong>.</li>
+              </ul>
             </div>
           </div>
 
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="rounded-xl border border-[#B8D7E6] bg-[#EAF4F8] p-5 flex items-start gap-3">
+              <Stethoscope className="mt-0.5 h-5 w-5 shrink-0 text-[#03456D]" />
+              <div className="text-xs leading-relaxed text-slate-800">
+                <p className="text-sm font-semibold text-[#03456D]">
+                  Supporting Published Medical Literature
+                </p>
+                <p className="mt-1.5">
+                  Where appropriate, incorporate relevant peer-reviewed published medical literature (e.g., via PubMed) to substantiate clinical reasoning in the finalized report. Ensure each reference directly supports the clinical statement being made, cite it accurately, and include it in your single consolidated submission email.
+                </p>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs leading-relaxed text-slate-700">
+              <p className="text-sm font-semibold text-slate-950">
+                Combined AA + DA ROR &amp; Consistency Verification
+              </p>
+              <ul className="mt-2 space-y-1.5">
+                <li>• <strong>Combined ROR Integrity:</strong> Incorporate both Applicant Attorney and Defense Attorney ROR tables completely, preserving original table cell wording verbatim.</li>
+                <li>• <strong>Carried-Forward Audit:</strong> Never copy prior P&amp;S/MMI or apportionment blocks blindly—resolve any conflicting wording (e.g., “YES” header vs. “not MMI” body) cleanly at finalization.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {evalType === 'matrix' && (
+        <div className="space-y-5">
           <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-left text-xs sm:text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
                 <tr>
-                  <th className="px-5 py-3">Report Component</th>
-                  <th className="px-5 py-3">Initial QME / AME Prelim</th>
-                  <th className="px-5 py-3">Follow-Up (Re-Evaluation) Prelim</th>
+                  <th className="px-4 py-3">Workflow Step</th>
+                  <th className="px-4 py-3">Initial QME / AME</th>
+                  <th className="px-4 py-3">Follow-Up (Re-Evaluation)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {[
-                  ['Prior Medical Opinions', 'None — retain blank templates', 'Carry forward Current Diagnosis, Causation, P&S, Impairment, Apportionment, Work Restrictions & Future Care from latest supplemental'],
-                  ['Interval History & PMH', 'Historian intake preserved', 'Incorporate interval history, complaints & updated PMH'],
-                  ['New Medical Evidence', 'Establish initial clinical baseline', 'Supplement existing diagnoses, substantiate contributing factors, AND identify newly emerging internal medicine conditions'],
-                  ['Word Comments', 'Explain ADL updates & primary CL condition', 'Clearly distinguish newly added records/conditions from carried-forward opinions'],
-                  ['Consistency Audit', 'Verify EAMS & historian notes', 'Audit carried-forward opinions for internal contradictions (e.g., “YES” header conflicting with “not MMI” body text)'],
-                  ['Review of Records', 'Insert & highlight supplied ROR', 'Incorporate and highlight combined AA + DA ROR'],
-                  ['Finalization Status', 'Completed – Initial Evaluation (Green)', 'Completed – F/U (Green) — Stage 3 follow-up finalization comparison pending confirmation'],
-                ].map(([comp, init, fu]) => (
-                  <tr key={comp}>
-                    <td className="px-5 py-3.5 font-medium text-slate-900 whitespace-nowrap">{comp}</td>
-                    <td className="px-5 py-3.5 text-slate-600">{init}</td>
-                    <td className="px-5 py-3.5 text-slate-800">{fu}</td>
+                  ['Review cover letters', 'Required', 'Required'],
+                  ['Review previous evaluator reports', 'Where available', 'Essential (chronological review)'],
+                  ['Review raw records & ROR', 'Required', 'Required (incl. combined AA + DA ROR)'],
+                  ['Review historian-provided history', 'Required', 'Required'],
+                  ['Review interval history', 'Where applicable', 'Required'],
+                  ['Update ADLs & clean up negative ROS', 'As applicable (2-pass ADLs)', 'As applicable'],
+                  ['Prepare Current Diagnosis', 'Develop from available evidence', 'Carry forward and update'],
+                  ['Previous medical-legal opinions (7 sections)', 'Generally unavailable (leave templates)', 'Carry forward into preliminary & audit'],
+                  ['Supporting screenshots & published literature', 'As applicable / where relevant', 'As applicable / where relevant'],
+                  ['Post-appointment finalization', 'Based on evaluation findings', 'Based on evaluation + previous opinions'],
+                  ['Preliminary tracker status', 'Completed – Prelim (Yellow)', 'Completed – Prelim (Yellow)'],
+                  ['Final tracker status', 'Completed – Initial Evaluation (Green)', 'Completed – F/U (Green)'],
+                ].map(([step, init, fu]) => (
+                  <tr key={step}>
+                    <td className="px-4 py-3 font-medium text-slate-900">{step}</td>
+                    <td className="px-4 py-3 text-slate-600">{init}</td>
+                    <td className="px-4 py-3 text-slate-800">{fu}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-
-          <div className="rounded-xl border border-amber-300 bg-amber-50/70 p-4 flex items-start gap-3 text-xs text-amber-950">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-            <p className="leading-relaxed">
-              <strong>Working Draft Note:</strong> Follow-Up Stage 1 (package intake) and Stage 2 (preliminary preparation + email summary) are verified. Stage 3 (post-appointment follow-up finalization comparison) remains pending final confirmation.
-            </p>
-          </div>
         </div>
       )}
+
+      {/* Accurate Remaining Clarifications Note */}
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 flex items-start gap-3 text-xs text-slate-700">
+        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#03456D]" />
+        <p className="leading-relaxed">
+          <strong>SOP Status:</strong> Both complete 3-stage examples (Initial and Follow-Up QME/AME) are now reviewed and verified. Final operational clarifications (ideal prelim lead time, exam-note handoff channel, literature discretion, administrative placeholder ownership, and consolidated QA rules) are pending final confirmation.
+        </p>
+      </div>
 
       {/* Interactive QME / AME Checklist */}
       <section className="rounded-xl border border-slate-200 bg-white p-6">

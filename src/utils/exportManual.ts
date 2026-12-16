@@ -401,12 +401,26 @@ function buildCompleteManualHtml(): string {
     <li><strong>Stage 2 &mdash; Preliminary Report (Pre-Appointment):</strong> Independently inspect raw medical records (never rely solely on ROR) to catch omitted internal medicine diagnoses. Update historian-provided ADLs (Pass 1) with supporting citations, remove negative Review of Systems (ROS) findings and empty headers, keep provisional diagnosis phrasing (e.g., &ldquo;Possible hypertension&rdquo;), add clear <strong>Word comments</strong> explaining all adjustments, apply bold + underline highlighting to ROR, email Dr. Gupta with &ldquo;Changes I made,&rdquo; and mark tracker <strong>Completed &ndash; Prelim (Yellow)</strong>.</li>
     <li><strong>Stage 3 &mdash; Post-Appointment Finalization:</strong> Incorporate Dr. Gupta&rsquo;s exam notes (Present Complaints, Pass 2 ADLs, Physical Exam vitals/findings), finalize diagnoses, causation, MMI/P&amp;S, AMA impairment, apportionment, work restrictions, future medical care, written record requests, and embedded diagnostic Prescriptions. <strong>Remove all preliminary Word comments</strong> and unused template brackets, email Dr. Gupta, and mark tracker <strong>Completed &ndash; Initial Evaluation (Green)</strong>.</li>
   </ol>
-  <h3>Follow-Up (Re-Evaluation) Key Adjustments</h3>
+  <h3>Follow-Up (Re-Evaluation) 3-Stage Workflow (Verified)</h3>
   <ul>
-    <li>Carry forward latest confirmed sections (Current Diagnoses, Causation, P&amp;S, Impairment, Apportionment, Work Restrictions, Future Medical Care) from the most recent prior QME/AME or supplemental report.</li>
-    <li>Integrate newly received interval records and highlight any newly identified internal medicine conditions in the submission email.</li>
-    <li><em>Note:</em> Follow-Up Stage 3 post-exam finalization follows the same clean-up and Green completion protocol (detailed clinic-side exam edge cases remain under ongoing confirmation).</li>
+    <li><strong>Stage 1 &amp; 2 (Carry Forward &amp; Prelim):</strong> Review all prior reports and deposition transcripts chronologically; carry forward all 7 confirmed opinion sections (Current Diagnoses, Causation, P&amp;S, Impairment, Apportionment, Work Restrictions, Future Medical Care) into the preliminary report; audit for internal contradictions; add newly received evidence &amp; Word comments; mark <strong>Completed &ndash; Prelim (Yellow)</strong>.</li>
+    <li><strong>Stage 3 (Post-Exam Finalization):</strong> Update Current Diagnosis with exam findings, new evidence, and contributing factors (clarifying any unevaluated conditions); resolve any carried-forward P&amp;S/MMI wording contradictions and explicitly establish MMI as of re-evaluation date when instructed; update AMA Guides Impairment (exam + objective evidence + treatment history + table/class/WPI); review prior Apportionment % before updating reasoning; clarify internal-medicine Work Restrictions (deferring unrelated specialties) and update Future Medical Care; incorporate the complete <strong>combined AA + DA ROR</strong> preserving original cell-text verbatim; remove all Word comments; send one consolidated email; and mark <strong>Completed &ndash; F/U (Green)</strong>.</li>
+    <li><strong>Supporting Published Medical Research:</strong> Where appropriate, incorporate relevant peer-reviewed published medical literature (e.g., via PubMed) to substantiate clinical reasoning, ensuring each citation directly supports the statement made and is accurately referenced.</li>
   </ul>
+  <h3>Consolidated QME / AME Comparison (Initial vs. Follow-Up)</h3>
+  <table>
+    <thead>
+      <tr><th>Workflow Step</th><th>Initial QME / AME</th><th>Follow-Up (Re-Evaluation)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Review cover letters &amp; raw records / ROR</td><td>Required</td><td>Required (incl. combined AA + DA ROR)</td></tr>
+      <tr><td>Review previous evaluator reports &amp; interval history</td><td>Where available / applicable</td><td>Essential / Required</td></tr>
+      <tr><td>Current Diagnosis &amp; prior medical-legal opinions</td><td>Develop from baseline; leave opinion templates</td><td>Carry forward 7 prior sections, audit &amp; update</td></tr>
+      <tr><td>Supporting screenshots &amp; published literature</td><td>As applicable / where relevant</td><td>As applicable / where relevant</td></tr>
+      <tr><td>Post-appointment finalization</td><td>Based on evaluation findings</td><td>Based on evaluation + previous opinions</td></tr>
+      <tr><td>Preliminary / Final tracker status</td><td>Yellow: Completed &ndash; Prelim &rarr; Green: Completed &ndash; Initial Evaluation</td><td>Yellow: Completed &ndash; Prelim &rarr; Green: Completed &ndash; F/U</td></tr>
+    </tbody>
+  </table>
   <h3>QME &amp; AME Quality Assurance Checklist</h3>
   ${checklistToHtml(QME_CHECKLIST_ITEMS)}
 

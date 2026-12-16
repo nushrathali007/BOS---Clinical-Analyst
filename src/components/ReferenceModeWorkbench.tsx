@@ -17,6 +17,7 @@ import {
   QME_CHECKLIST_ITEMS,
   SIBTF_CHECKLIST_ITEMS,
 } from '../data/manualData';
+import { GlossarySearchPanel } from './GlossaryModal';
 
 type ReportType = 'qme' | 'supplemental' | 'sibtf' | 'deposition';
 
@@ -377,6 +378,19 @@ export function ReferenceModeWorkbench({
           </div>
         </div>
       </div>
+
+      {/* Searchable Medical-Legal Glossary */}
+      <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-3">
+        <div>
+          <p className="font-mono text-xs font-semibold uppercase tracking-wide text-[#03456D]">
+            Quick Glossary
+          </p>
+          <h3 className="mt-0.5 text-base font-semibold text-slate-950">
+            Medical-Legal Abbreviations
+          </h3>
+        </div>
+        <GlossarySearchPanel />
+      </section>
     </div>
   );
 }

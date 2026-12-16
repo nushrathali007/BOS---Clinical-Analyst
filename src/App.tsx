@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BookMarked,
   BookOpen,
   ChevronDown,
   ChevronUp,
@@ -45,6 +46,8 @@ import {
   ChapterSupplementalSop,
 } from './components/ManualChaptersAdvancedSops';
 import { ReferenceModeWorkbench } from './components/ReferenceModeWorkbench';
+import { GlossaryModal } from './components/GlossaryModal';
+import { GLOSSARY_MAP, GLOSSARY_TERMS } from './data/glossaryData';
 import { downloadCompleteManualDoc } from './utils/exportManual';
 
 const STORAGE_KEY = 'oceans_bos_diver_manual_checklist_v1';
@@ -108,6 +111,7 @@ const CHAPTER_DOWNLOADS: Record<ChapterId, { pdf: string; docx: string }> = {
 
 export default function App() {
   const [viewMode, setViewMode] = useState<'manual' | 'reference'>('manual');
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [activeChapter, setActiveChapter] = useState<ChapterId>('overview');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [printScope, setPrintScope] = useState<'chapter' | 'full'>('chapter');
@@ -139,6 +143,67 @@ export default function App() {
     window.addEventListener('afterprint', handleAfterPrint);
     return () => window.removeEventListener('afterprint', handleAfterPrint);
   }, []);
+
+  // G1: Automatically enhance standalone medical-legal abbreviations with hover tooltips inside chapter prose
+  useEffect(() => {
+    const root = workspaceRef.current;
+    if (!root) return;
+
+    const escaped = GLOSSARY_TERMS.map((t) =>
+      t.abbr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    ).sort((a, b) => b.length - a.length);
+    const regex = new RegExp(`(?<![A-Za-z0-9&])(${escaped.join('|')})(?![A-Za-z0-9&])`, 'g');
+    const skipTags = new Set(['SCRIPT', 'STYLE', 'CODE', 'PRE', 'A', 'BUTTON', 'INPUT', 'TEXTAREA', 'H1', 'H2', 'H3', 'H4']);
+
+    const enhance = () => {
+      const articles = root.querySelectorAll('article');
+      articles.forEach((article) => {
+        const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+        const textNodes: Text[] = [];
+        let node: Node | null;
+        while ((node = walker.nextNode())) {
+          const parent = node.parentElement;
+          if (!parent || parent.closest('.glossary-abbr') || skipTags.has(parent.tagName)) continue;
+          if (parent.closest('button, a, pre, code')) continue;
+          if (node.nodeValue && regex.test(node.nodeValue)) {
+            textNodes.push(node as Text);
+          }
+          regex.lastIndex = 0;
+        }
+
+        textNodes.forEach((textNode) => {
+          const text = textNode.nodeValue ?? '';
+          regex.lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          let match: RegExpExecArray | null;
+          while ((match = regex.exec(text)) !== null) {
+            const abbr = match[1];
+            const meaning = GLOSSARY_MAP[abbr];
+            if (!meaning) continue;
+            if (match.index > lastIdx) {
+              frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+            }
+            const span = document.createElement('span');
+            span.className = 'glossary-abbr';
+            span.setAttribute('data-tooltip', meaning);
+            span.textContent = abbr;
+            frag.appendChild(span);
+            lastIdx = match.index + abbr.length;
+          }
+          if (lastIdx > 0) {
+            if (lastIdx < text.length) {
+              frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+            }
+            textNode.parentNode?.replaceChild(frag, textNode);
+          }
+        });
+      });
+    };
+
+    const timer = window.setTimeout(enhance, 60);
+    return () => window.clearTimeout(timer);
+  }, [activeChapter, viewMode]);
 
   useEffect(() => {
     if (!downloadMenuOpen) return;
@@ -338,6 +403,15 @@ export default function App() {
                 Reset Checklists
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => setGlossaryOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-[#03456D] hover:text-[#03456D] transition-colors whitespace-nowrap shrink-0"
+            >
+              <BookMarked className="h-3.5 w-3.5" />
+              Glossary
+            </button>
 
             <button
               type="button"
@@ -690,6 +764,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <GlossaryModal open={glossaryOpen} onClose={() => setGlossaryOpen(false)} />
     </div>
   );
 }

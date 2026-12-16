@@ -216,7 +216,7 @@ export const SEARCH_INDEX: SearchableItem[] = [
     chapterId: 'logistics-schedule',
     category: 'Foundation',
     title: 'Working Schedule, 12-Step Daily Routine & Cancellations',
-    excerpt: 'Thu–Mon 40 sync hrs/wk (IST Standard vs. DST), 12-step shift workflow, cancellation/reschedule handling (zero billing), and 5-step MIHCM leave.',
+    excerpt: 'Thu–Mon 40 sync hrs/wk (SLST, UTC+5:30 Standard vs. DST), 12-step shift workflow, cancellation/reschedule handling (zero billing), and 5-step MIHCM leave.',
     keywords: 'schedule hours sri lanka dst daylight saving daily routine cancellation rescheduling billing leave mihcm rilwan',
   },
   {

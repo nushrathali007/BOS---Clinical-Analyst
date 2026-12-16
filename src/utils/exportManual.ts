@@ -319,7 +319,7 @@ function buildCompleteManualHtml(): string {
   <!-- CHAPTER 05 -->
   <div class="chapter-break"></div>
   <h2>Chapter 05 &mdash; Schedule, Daily Routine &amp; Leave Protocol</h2>
-  <h3>Weekly Synchronous Schedule (Sri Lankan Time / IST &mdash; 40 hrs/week)</h3>
+  <h3>Weekly Synchronous Schedule (Sri Lanka Standard Time / SLST, UTC+5:30 &mdash; 40 hrs/week)</h3>
   <table>
     <thead>
       <tr><th>Day</th><th>US Standard Time (Nov&ndash;Mar)</th><th>US Daylight Saving (Mar&ndash;Nov)</th><th>Status</th></tr>

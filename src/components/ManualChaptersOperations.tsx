@@ -220,7 +220,7 @@ export function ChapterLogisticsSchedule() {
           <div className="flex items-center gap-2">
             <CalendarClock className="h-5 w-5 text-[#03456D]" />
             <h3 className="text-xl font-semibold tracking-tight text-slate-950">
-              Sri Lankan Time (IST) Synchronous Shift Schedule
+              Sri Lanka Standard Time (SLST, UTC+5:30) Synchronous Shift Schedule
             </h3>
           </div>
 
@@ -336,17 +336,17 @@ export function ChapterLogisticsSchedule() {
         </div>
       </section>
 
-      {/* QWO Daily Login & Logout Format */}
+      {/* Quo Daily Login & Logout Format */}
       <section className="rounded-xl border border-slate-200 bg-[#F4F8FB] p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-2.5">
             <MessageSquare className="h-5 w-5 text-[#03456D] mt-0.5 shrink-0" />
             <div>
               <h3 className="text-lg font-semibold tracking-tight text-slate-950">
-                QWO Daily Login &amp; Logout Format
+                Quo Daily Login &amp; Logout Format
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Send at the start and end of every shift in QWO. Keep login messages concise with general work categories and list specific completed/progressed cases at logout.
+                Send at the start and end of every shift in Quo. Keep login messages concise with general work categories and list specific completed/progressed cases at logout.
               </p>
             </div>
           </div>
@@ -414,7 +414,7 @@ export function ChapterLogisticsSchedule() {
               </div>
             </div>
             <p className="mt-2.5 text-right text-[11px] text-slate-400">
-              Sent via QWO · Clinical Analyst
+              Sent via Quo · Clinical Analyst
             </p>
           </div>
 
@@ -456,7 +456,7 @@ export function ChapterLogisticsSchedule() {
               </div>
             </div>
             <p className="mt-2.5 text-right text-[11px] text-slate-400">
-              Sent via QWO · Clinical Analyst
+              Sent via Quo · Clinical Analyst
             </p>
           </div>
         </div>

@@ -54,6 +54,57 @@ const CHAPTER_GROUPS: Array<'Foundation' | 'Operations & Logistics' | 'Clinical 
   'Clinical SOPs & Labs',
 ];
 
+const CHAPTER_DOWNLOADS: Record<ChapterId, { pdf: string; docx: string }> = {
+  overview: {
+    pdf: '/downloads/oceans-bos-01-introduction.pdf',
+    docx: '/downloads/oceans-bos-01-introduction.docx',
+  },
+  'client-practice': {
+    pdf: '/downloads/oceans-bos-02-client-and-stakeholders.pdf',
+    docx: '/downloads/oceans-bos-02-client-and-stakeholders.docx',
+  },
+  'management-escalation': {
+    pdf: '/downloads/oceans-bos-03-management.pdf',
+    docx: '/downloads/oceans-bos-03-management.docx',
+  },
+  'communication-templates': {
+    pdf: '/downloads/oceans-bos-04-communication.pdf',
+    docx: '/downloads/oceans-bos-04-communication.docx',
+  },
+  'logistics-schedule': {
+    pdf: '/downloads/oceans-bos-05-schedule.pdf',
+    docx: '/downloads/oceans-bos-05-schedule.docx',
+  },
+  'systems-security': {
+    pdf: '/downloads/oceans-bos-06-systems.pdf',
+    docx: '/downloads/oceans-bos-06-systems.docx',
+  },
+  'onboarding-first-two-weeks': {
+    pdf: '/downloads/oceans-bos-07-onboarding.pdf',
+    docx: '/downloads/oceans-bos-07-onboarding.docx',
+  },
+  'sibtf-sop': {
+    pdf: '/downloads/oceans-bos-08-sibtf.pdf',
+    docx: '/downloads/oceans-bos-08-sibtf.docx',
+  },
+  'qme-ame-sop': {
+    pdf: '/downloads/oceans-bos-09-qme-ame.pdf',
+    docx: '/downloads/oceans-bos-09-qme-ame.docx',
+  },
+  'supplemental-sop': {
+    pdf: '/downloads/oceans-bos-10-supplementals.pdf',
+    docx: '/downloads/oceans-bos-10-supplementals.docx',
+  },
+  'deposition-sop': {
+    pdf: '/downloads/oceans-bos-11-depositions.pdf',
+    docx: '/downloads/oceans-bos-11-depositions.docx',
+  },
+  'execution-highlighting': {
+    pdf: '/downloads/oceans-bos-12-clinical-lab-and-tracker.pdf',
+    docx: '/downloads/oceans-bos-12-clinical-lab-and-tracker.docx',
+  },
+};
+
 export default function App() {
   const [activeChapter, setActiveChapter] = useState<ChapterId>('overview');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -287,58 +338,79 @@ export default function App() {
                   role="menu"
                   className="absolute right-0 z-30 mt-2 w-72 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
                 >
-                  <button
-                    type="button"
+                  <a
                     role="menuitem"
-                    onClick={handleDownloadFullDoc}
+                    href="/downloads/oceans-bos-full-manual.pdf"
+                    download
+                    onClick={() => setDownloadMenuOpen(false)}
+                    className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-left hover:bg-[#EAF4F8] transition-colors"
+                  >
+                    <Download className="mt-0.5 h-4 w-4 shrink-0 text-[#03456D]" />
+                    <span>
+                      <span className="block text-xs font-semibold text-slate-900">
+                        Complete Manual (.pdf)
+                      </span>
+                      <span className="block text-[11px] text-slate-500">
+                        Full 12-chapter formatted PDF (58 pages).
+                      </span>
+                    </span>
+                  </a>
+
+                  <a
+                    role="menuitem"
+                    href="/downloads/oceans-bos-full-manual.docx"
+                    download
+                    onClick={() => setDownloadMenuOpen(false)}
                     className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-left hover:bg-[#EAF4F8] transition-colors"
                   >
                     <FileText className="mt-0.5 h-4 w-4 shrink-0 text-[#03456D]" />
                     <span>
                       <span className="block text-xs font-semibold text-slate-900">
-                        Complete Manual (.doc)
+                        Complete Manual (.docx)
                       </span>
                       <span className="block text-[11px] text-slate-500">
-                        Download all 12 chapters, templates &amp; checklists as one editable Word file.
+                        All 12 chapters, templates &amp; checklists as an editable Word file.
                       </span>
                     </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={handlePrintFullManual}
-                    className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-left hover:bg-[#EAF4F8] transition-colors"
-                  >
-                    <Printer className="mt-0.5 h-4 w-4 shrink-0 text-[#03456D]" />
-                    <span>
-                      <span className="block text-xs font-semibold text-slate-900">
-                        Complete Manual (Print / Save PDF)
-                      </span>
-                      <span className="block text-[11px] text-slate-500">
-                        Print or save all 12 chapters together with page breaks between chapters.
-                      </span>
-                    </span>
-                  </button>
+                  </a>
 
                   <div className="my-1 border-t border-slate-100" />
 
-                  <button
-                    type="button"
+                  <a
                     role="menuitem"
-                    onClick={handlePrintChapter}
+                    href={CHAPTER_DOWNLOADS[activeChapter].pdf}
+                    download
+                    onClick={() => setDownloadMenuOpen(false)}
                     className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left hover:bg-slate-50 transition-colors"
                   >
                     <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
                     <span>
                       <span className="block text-xs font-medium text-slate-700">
-                        Current Chapter Only (Ch. {currentMeta.number})
+                        Chapter {currentMeta.number} (.pdf)
                       </span>
                       <span className="block text-[11px] text-slate-500">
-                        Print or save PDF for {currentMeta.shortTitle}.
+                        Formatted PDF for {currentMeta.shortTitle}.
                       </span>
                     </span>
-                  </button>
+                  </a>
+
+                  <a
+                    role="menuitem"
+                    href={CHAPTER_DOWNLOADS[activeChapter].docx}
+                    download
+                    onClick={() => setDownloadMenuOpen(false)}
+                    className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left hover:bg-slate-50 transition-colors"
+                  >
+                    <FileText className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+                    <span>
+                      <span className="block text-xs font-medium text-slate-700">
+                        Chapter {currentMeta.number} (.docx)
+                      </span>
+                      <span className="block text-[11px] text-slate-500">
+                        Editable Word file for {currentMeta.shortTitle}.
+                      </span>
+                    </span>
+                  </a>
                 </div>
               )}
             </div>

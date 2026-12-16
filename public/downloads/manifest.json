@@ -1,0 +1,93 @@
+[
+  {
+    "chapter": 0,
+    "title": "Complete manual",
+    "pages": 58,
+    "pdf": "/downloads/oceans-bos-full-manual.pdf",
+    "docx": "/downloads/oceans-bos-full-manual.docx"
+  },
+  {
+    "chapter": 1,
+    "title": "Introduction & Role Scope",
+    "pages": 2,
+    "pdf": "/downloads/oceans-bos-01-introduction.pdf",
+    "docx": "/downloads/oceans-bos-01-introduction.docx"
+  },
+  {
+    "chapter": 2,
+    "title": "Client, Practice & External Stakeholders",
+    "pages": 2,
+    "pdf": "/downloads/oceans-bos-02-client-and-stakeholders.pdf",
+    "docx": "/downloads/oceans-bos-02-client-and-stakeholders.docx"
+  },
+  {
+    "chapter": 3,
+    "title": "Management Style, Clinical Autonomy & Escalation",
+    "pages": 3,
+    "pdf": "/downloads/oceans-bos-03-management.pdf",
+    "docx": "/downloads/oceans-bos-03-management.docx"
+  },
+  {
+    "chapter": 4,
+    "title": "Communication Preferences & Copyable Templates",
+    "pages": 9,
+    "pdf": "/downloads/oceans-bos-04-communication.pdf",
+    "docx": "/downloads/oceans-bos-04-communication.docx"
+  },
+  {
+    "chapter": 5,
+    "title": "Shift Schedule, Leave Protocol & Downtime",
+    "pages": 3,
+    "pdf": "/downloads/oceans-bos-05-schedule.pdf",
+    "docx": "/downloads/oceans-bos-05-schedule.docx"
+  },
+  {
+    "chapter": 6,
+    "title": "Systems, External Portals & Data Confidentiality",
+    "pages": 3,
+    "pdf": "/downloads/oceans-bos-06-systems.pdf",
+    "docx": "/downloads/oceans-bos-06-systems.docx"
+  },
+  {
+    "chapter": 7,
+    "title": "First Two Weeks & Onboarding Plan",
+    "pages": 2,
+    "pdf": "/downloads/oceans-bos-07-onboarding.pdf",
+    "docx": "/downloads/oceans-bos-07-onboarding.docx"
+  },
+  {
+    "chapter": 8,
+    "title": "SOP 01 — Preparing SIBTF Reports",
+    "pages": 7,
+    "pdf": "/downloads/oceans-bos-08-sibtf.pdf",
+    "docx": "/downloads/oceans-bos-08-sibtf.docx"
+  },
+  {
+    "chapter": 9,
+    "title": "SOP 02 — QME & AME Evaluations (Initial & Follow-Up)",
+    "pages": 7,
+    "pdf": "/downloads/oceans-bos-09-qme-ame.pdf",
+    "docx": "/downloads/oceans-bos-09-qme-ame.docx"
+  },
+  {
+    "chapter": 10,
+    "title": "SOP 03 — Supplemental Reports & Prescriptions",
+    "pages": 5,
+    "pdf": "/downloads/oceans-bos-10-supplementals.pdf",
+    "docx": "/downloads/oceans-bos-10-supplementals.docx"
+  },
+  {
+    "chapter": 11,
+    "title": "SOP 04 — Deposition Preliminary Briefs",
+    "pages": 5,
+    "pdf": "/downloads/oceans-bos-11-depositions.pdf",
+    "docx": "/downloads/oceans-bos-11-depositions.docx"
+  },
+  {
+    "chapter": 12,
+    "title": "Highlighting Lab, Case Tracker, Folders & Calendar SOP",
+    "pages": 8,
+    "pdf": "/downloads/oceans-bos-12-clinical-lab-and-tracker.pdf",
+    "docx": "/downloads/oceans-bos-12-clinical-lab-and-tracker.docx"
+  }
+]

@@ -85,7 +85,7 @@
         "items": [
           { "code": "CT", "title": "Medical-Legal Case Tracker", "externalUrl": "https://candid-lolly-6afec9.netlify.app/#metrics" },
           { "code": "AH", "title": "Arrowhead ShareFile", "externalUrl": "https://arrowheadeval.sharefile.com/" },
-          { "code": "PM", "title": "PPMC Files Portal", "externalUrl": "https://files.ppmcltd.com/HTCOMNET/Default.aspx?action=download&file=Dr.%20S%20Gupta%2FBilled%20Reports/Flores%2C%20Fernando%20QME%2010.17.26%20SG.pdf" },
+          { "code": "PM", "title": "PPMC Files Portal", "externalUrl": "https://files.ppmcltd.com/HTCOMNET/Default.aspx" },
           { "code": "OM", "title": "OrganizeMed Dashboard (Paused)", "externalUrl": "https://doctor.organizemed.com/app/dashboard" },
           { "code": "CA", "title": "CA DWC EAMS Case Search", "externalUrl": "https://eams.dwc.ca.gov/WebEnhancement/RequesterInformationCaptureScreen.jsp" }
         ]

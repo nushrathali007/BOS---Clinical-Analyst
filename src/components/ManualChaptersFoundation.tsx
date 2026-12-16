@@ -253,7 +253,7 @@ export function ChapterClientPractice({ onNavigate }: NavProps) {
                 <td className="px-5 py-4 font-medium text-emerald-700">Active</td>
                 <td className="px-5 py-4">
                   <a
-                    href="https://files.ppmcltd.com/HTCOMNET/Default.aspx?action=download&file=Dr.%20S%20Gupta%2FBilled%20Reports/Flores%2C%20Fernando%20QME%2010.17.26%20SG.pdf"
+                    href="https://files.ppmcltd.com/HTCOMNET/Default.aspx"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 font-medium text-[#03456D] hover:underline"

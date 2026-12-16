@@ -22,8 +22,7 @@ export interface ChapterMeta {
   status: 'Verified' | 'Updated July 2026' | 'Includes Drafts';
 }
 
-export const PPMC_PORTAL_URL =
-  'https://files.ppmcltd.com/HTCOMNET/Default.aspx?action=download&file=Dr.%20S%20Gupta%2FBilled%20Reports/Flores%2C%20Fernando%20QME%2010.17.26%20SG.pdf';
+export const PPMC_PORTAL_URL = 'https://files.ppmcltd.com/HTCOMNET/Default.aspx';
 
 export const CASE_TRACKER_URL = 'https://candid-lolly-6afec9.netlify.app/#metrics';
 

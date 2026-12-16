@@ -44,6 +44,7 @@ import {
   ChapterQmeAmeSop,
   ChapterSupplementalSop,
 } from './components/ManualChaptersAdvancedSops';
+import { ReferenceModeWorkbench } from './components/ReferenceModeWorkbench';
 import { downloadCompleteManualDoc } from './utils/exportManual';
 
 const STORAGE_KEY = 'oceans_bos_diver_manual_checklist_v1';
@@ -106,6 +107,7 @@ const CHAPTER_DOWNLOADS: Record<ChapterId, { pdf: string; docx: string }> = {
 };
 
 export default function App() {
+  const [viewMode, setViewMode] = useState<'manual' | 'reference'>('manual');
   const [activeChapter, setActiveChapter] = useState<ChapterId>('overview');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [printScope, setPrintScope] = useState<'chapter' | 'full'>('chapter');
@@ -300,6 +302,32 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {/* Full Manual / Reference Mode Toggle */}
+            <div className="inline-flex items-center rounded-lg border border-slate-200 bg-[#F4F8FB] p-0.5">
+              <button
+                type="button"
+                onClick={() => setViewMode('manual')}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  viewMode === 'manual'
+                    ? 'bg-[#03456D] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Full Manual
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('reference')}
+                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  viewMode === 'reference'
+                    ? 'bg-[#03456D] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Reference Mode
+              </button>
+            </div>
+
             {completedCount > 0 && (
               <button
                 type="button"
@@ -474,7 +502,14 @@ export default function App() {
           )}
         </div>
 
-        {/* Desktop 2-Column Manual Shell */}
+        {/* Desktop 2-Column Manual Shell or Active Report Reference Mode */}
+        {viewMode === 'reference' ? (
+          <ReferenceModeWorkbench
+            completedIds={completedIds}
+            onToggleCheck={handleToggleCheck}
+            onExitReference={() => setViewMode('manual')}
+          />
+        ) : (
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Persistent Sidebar Navigation */}
           <aside className="no-print hidden lg:block lg:col-span-3 sticky top-6">
@@ -618,6 +653,7 @@ export default function App() {
             )}
           </main>
         </div>
+        )}
       </div>
 
       {/* Quiet Editorial Footer */}
